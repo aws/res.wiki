@@ -1,4 +1,4 @@
-This section contains information about how to monitor the system and how to troubleshoot specific issues that may occur.
+This section contains information about how to monitor the system and how to troubleshoot specific issues that may occur with RES.
 
 # General Debugging and Monitoring
 
@@ -8,9 +8,9 @@ This section contains information about where information can be found within RE
 
 There are various sources of information retained that can be referenced for troubleshooting and monitoring uses.
 
-### Log files on the environment EC2 instances
+### Log files on the environment Amazon EC2 instances
 
-Log files exist on the EC2 instances in use by RES. The SSM Session Manager can be used to open a session to the instance for examining these files.
+Log files exist on the Amazon EC2 instances in use by RES. The SSM Session Manager can be used to open a session to the instance for examining these files.
 
 On infrastructure instances such as the cluster-manager and vdc-controller, application and other logs can be found at the following locations. 
 
@@ -42,9 +42,9 @@ On Windows, the NICE DCV certificate files can be found in:
 
 * C:\Windows\System32\config\systemprofile\AppData\Local\NICE\dcv\
 
-**CloudWatch Log Groups**
+**Amazon CloudWatch Log Groups**
 
-The EC2 and Lambda compute resources will log information to CloudWatch Log Groups.
+The Amazon EC2 and AWS Lambda compute resources will log information to Amazon CloudWatch Log Groups.
 The log entries within them can provide useful information when troubleshooting potential issues or for general information.
 
 Those groups will be named as follows:
@@ -63,7 +63,7 @@ When examining log groups, it can be helpful to filter using upper and lower cas
 
 `?"ERROR" ?"error"`
 
-Another method of monitoring for issues is to create CloudWatch Dashboards that contain widgets displaying the data of interest.
+Another method of monitoring for issues is to create Amazon CloudWatch Dashboards that contain widgets displaying the data of interest.
 
 An example is to create a widget that counts the occurrence of the strings error and ERROR and graph them as lines. This method makes it easier to detect the occurrence of potential issues or trends indicating a pattern change has occurred.
 
@@ -123,37 +123,37 @@ RES stacks
 * < envname >-vdc
 * < envname >-bastion-host
 
-### System failures due to an issue and reflected by EC2 Auto Scaling Group Activity
+### System failures due to an issue and reflected by Amazon EC2 Auto Scaling Group Activity
 
 If the RES UIs are indicating server errors, the cause may be an application software or other issue.
 
-Each of the infrastructure EC2 instance autoscaling groups (ASGs) contain an Activity tab that can be useful for detecting scaling activity for the instances. If UI pages note any errors or are not accessible, check the EC2 console for multiple terminated instances and check the Auto Scaling Group Activity tab for the related ASG to determine if EC2 instances are cycling.
+Each of the infrastructure Amazon EC2 instance autoscaling groups (ASGs) contain an Activity tab that can be useful for detecting scaling activity for the instances. If UI pages note any errors or are not accessible, check the Amazon EC2 console for multiple terminated instances and check the Auto Scaling Group Activity tab for the related ASG to determine if Amazon EC2 instances are cycling.
 
-If so, use the related CloudWatch log group for the instance to determine if errors are being logged that might indicate the cause of the issue. It may also be possible to use the SSM Session console to open a session to a running instance of that type and examine the log files on the instance to determine a cause before the instance is marked as unhealthy and terminated by the ASG.
+If so, use the related Amazon CloudWatch log group for the instance to determine if errors are being logged that might indicate the cause of the issue. It may also be possible to use the SSM Session console to open a session to a running instance of that type and examine the log files on the instance to determine a cause before the instance is marked as unhealthy and terminated by the ASG.
 
 The ASG console may show activity similar to the following if this issue is occurring.
 
 ![res-targetgroup-01](https://github.com/aws/res/assets/72112732/c87ca824-b57a-44b3-afb9-056bdc109391)
 
-## Typical EC2 Console Appearance
+## Typical Amazon EC2 Console Appearance
 
 This section contains screenshots of the system operating in various states.
 
 ### Infrastructure hosts
 
-The EC2 console, when no desktops are running, will typically look similar to the following. The instances that are show are the RES infrastructure EC2 hosts. The prefix in the name of the instances will be the RES environment name.
+The Amazon EC2 console, when no desktops are running, will typically look similar to the following. The instances that are show are the RES infrastructure Amazon EC2 hosts. The prefix in the name of the instances will be the RES environment name.
 
 ![res-ec2-01](https://github.com/aws/res/assets/72112732/eb971827-7569-45ae-8842-b6af5299ff3d)
 
 ### Infrastructure hosts and virtual desktops
 
-The EC2 console when virtual desktops are running, they will appear similar to the following. In this case, the virtual desktops are noted in red. The suffix to the instance name will be the user that created the desktop. The name in the center will be the Session Name set at launch time and will be either be the default MyDesktop or the name set by the user.
+The Amazon EC2 console when virtual desktops are running, they will appear similar to the following. In this case, the virtual desktops are noted in red. The suffix to the instance name will be the user that created the desktop. The name in the center will be the Session Name set at launch time and will be either be the default MyDesktop or the name set by the user.
 
 ![res-ec2-02](https://github.com/aws/res/assets/72112732/af444d4c-c4ae-402d-a203-4637ce54ce01)
 
 ### Hosts in a terminated state
 
-When the EC2 console shows terminated instances, they will generally be desktop hosts that have been terminated. If the console includes infrastructure hosts in a terminated state, particularly if there are multiple of the same type, that may indicate a system issue in progress.
+When the Amazon EC2 console shows terminated instances, they will generally be desktop hosts that have been terminated. If the console includes infrastructure hosts in a terminated state, particularly if there are multiple of the same type, that may indicate a system issue in progress.
 
 The following show desktop instances that have been terminated.
 
@@ -240,15 +240,15 @@ To learn more, consult the following:
 
 The file systems need to be in “Available” state before they can be mounted by VDI hosts. Follow steps below to validate file system is in needed state
 
-EFS 
+Amazon EFS 
 
-1. Go to EFS console [[us-east-1](https://us-east-1.console.aws.amazon.com/efs/home?region=us-east-1#/file-systems)]
+1. Go to Amazon EFS console [[us-east-1](https://us-east-1.console.aws.amazon.com/efs/home?region=us-east-1#/file-systems)]
 2. Check File system state is Available
 3. If File system state is not Available, wait before launching VDI hosts
 
-FSx ONTAP
+Amazon FSx ONTAP
 
-1. Go to FSx console [[us-east-1](https://us-east-1.console.aws.amazon.com/fsx/home?region=us-east-1#file-systems)]
+1. Go to Amazon FSx console [[us-east-1](https://us-east-1.console.aws.amazon.com/fsx/home?region=us-east-1#file-systems)]
 2. Check Status is Available
 3. If Status is not Available, wait before launching VDI hosts
 
@@ -261,7 +261,7 @@ The security group associated with the onboarded file systems should allow follo
 * NFS traffic (port: 2049) from the linux VDC hosts
 * SMB traffic (port: 445) from the windows VDC hosts
 
-## I am not able to read/write on FSx for NetApp ONTAP from VDI hosts
+## I am not able to read/write on Amazon FSx for NetApp ONTAP from VDI hosts
 
 ONTAP supports UNIX, NTFS and MIXED security style for the volumes. The security styles determine the type of permissions ONTAP uses to control data access and what client type can modify these permissions.
 
@@ -280,9 +280,9 @@ Permissions can be configured on the file share using share properties. For eg. 
 
 If the volume is going to be used by both Linux and Windows client we need to set up a name mapping on SVM that will associate any Linux user name to the same user name with the NetBIOS domain name format of domain\username. This is needed to translate between Linux and Windows users. For reference see [Enabling multiprotocol workloads with Amazon FSx for NetApp ONTAP](https://aws.amazon.com/blogs/storage/enabling-multiprotocol-workloads-with-amazon-fsx-for-netapp-ontap/)
 
-## I created FSx for NetApp ONTAP from RES but it did not join my domain
+## I created Amazon FSx for NetApp ONTAP from RES but it did not join my domain
 
-Currently, if you are creating FSx for NetApp ONTAP from RES console, the file system gets provisioned but it does not join the domain. To join the created ONTAP file system SVM to your domain, please see here [Joining SVMs to a Microsoft Active Directory](https://docs.aws.amazon.com/fsx/latest/ONTAPGuide/self-managed-AD-join.html) and follow the steps on Amazon FSx console [[us-east-1](https://us-east-1.console.aws.amazon.com/fsx/home?region=us-east-1#file-systems)]. Once the SVM joins the domain successfully, go to SVM **Summary > Endpoints > SMB DNS name**, copy the DNS name as it will be needed later.
+Currently, if you are creating Amazon FSx for NetApp ONTAP from RES console, the file system gets provisioned but it does not join the domain. To join the created ONTAP file system SVM to your domain, please see here [Joining SVMs to a Microsoft Active Directory](https://docs.aws.amazon.com/fsx/latest/ONTAPGuide/self-managed-AD-join.html) and follow the steps on Amazon FSx console [[us-east-1](https://us-east-1.console.aws.amazon.com/fsx/home?region=us-east-1#file-systems)]. Once the SVM joins the domain successfully, go to SVM **Summary > Endpoints > SMB DNS name**, copy the DNS name as it will be needed later.
 
 After joining to domain, edit the SMB DNS config key in cluster settings DynamoDB table:
 
@@ -307,7 +307,7 @@ Alternative, you may onboard existing file system which is already joined to you
 This situation indicates a misconfiguration of your SSO integration. To determine the issue, check the logs for the controller instance. Do this by:
 
 * See logs
-    * Opening [Log groups section of the AWS CloudWatch Console](https://console.aws.amazon.com/cloudwatch/home#logsV2:log-groups)
+    * Opening [Log groups section of the Amazon CloudWatch Console](https://console.aws.amazon.com/cloudwatch/home#logsV2:log-groups)
     * Search for **“cluster-manager”** and select the one that corresponds to your environment.
     * Look for any errors that show up in the logs
 * See SSO configuration settings, to know if there was a mistake
@@ -352,17 +352,17 @@ If changes such as users or groups, there may be a lag until the next AD Sync pr
 
 * save that event to a new name
 * select Test to trigger the execution
-* the CloudWatch Log group called < env-name >-cluster-manager should show the execution of the sync process
+* the Amazon CloudWatch Log group called < env-name >-cluster-manager should show the execution of the sync process
 
 ## As an admin, I don’t see a user that is a part of Active Directory in the list of users when creating session
 
 Sessions can only be created for active users. Active users are users who have logged into the environment at least once.
 
-## Error appearing in the cluster-manager CloudWatch log 
+## Error appearing in the cluster-manager Amazon CloudWatch log 
 
 2023-10-31T18:03:12.942-07:00    ldap.SIZELIMIT_EXCEEDED: {'msgtype': 100, 'msgid': 11, 'result': 4, 'desc': 'Size limit exceeded', 'ctrls': []}
 
-If this error is appearing in the cluster-manager CloudWatch log it may indicate that too many user records are being returned in an ldap search. The mitigation is to change the configure of the IDP to increase the limit for the number of results returned in an ldap search.
+If this error is appearing in the cluster-manager Amazon CloudWatch log it may indicate that too many user records are being returned in an ldap search. The mitigation is to change the configure of the IDP to increase the limit for the number of results returned in an ldap search.
 
 # Install
 
@@ -374,9 +374,9 @@ If an invitation email was not received after the CloudFormation stacks were suc
 
 If the email address is incorrect or the email account cannot be accessed, the RES environment should be deleted and recreated.
 
-**Check the EC2 console for evidence of cycling instances**
+**Check the Amazon EC2 console for evidence of cycling instances**
 
-If there are EC2 instances that have the < envname > name prefix are appearing as terminated and being replaced with new instances, there may be an issue with the network or AD configuration.
+If there are Amazon EC2 instances that have the < envname > name prefix are appearing as terminated and being replaced with new instances, there may be an issue with the network or AD configuration.
 
 **When using Batteries Included**
 If the Batteries Included stack was used, confirm that the VPC, private, and public subnets, and other parameters selected during the RES installation were created by the BI stack. If other existing resources were used, there may be a issue with the RES resources not being able to communicate with each other, the AD, or other AWS services.
@@ -404,10 +404,11 @@ corp.res.com
   login-formats: %U
   login-policy: allow-realm-logins
 
-## The <env-name>-vdc CloudFormation stack failed to delete due to a vdcdcvhostsecuritygroup error
+## The `<env-name>-vdc` CloudFormation stack failed to delete due to a vdcdcvhostsecuritygroup error
 
-If an environment deletion fails due a dependent object error such as a the vdcdcvhostsecuritygroup, this may be due to an EC2 instance having been launched using the AWS console into a RES created subnet or using a RES created security group.
-The resolution is to check all EC2 instances to determine if any where launched in this manner, terminate any found, and resume the environment deletion.
+If an environment deletion fails due a dependent object error such as a the vdcdcvhostsecuritygroup, this may be due to an Amazon EC2 instance having been launched using the AWS console into a RES created subnet or using a RES created security group.
+
+The resolution is to check all Amazon EC2 instances to determine if any where launched in this manner, terminate any found, and resume the environment deletion.
 
 ## When trying to create an environment, this error appeared for the CIDR block provided as a parameter
 
@@ -432,7 +433,7 @@ If that occurs, potential resolutions can be to delete the environment and retry
 
 ## Batteries Included stack creation fails with AdDomainAdminNode CREATE_FAILED
 
-If the Batteries Included stack creation fails with an error similar to the following, it may be due to EC2 patching occurring unexpectedly during the provisioning that occurs after instance launch.
+If the Batteries Included stack creation fails with an error similar to the following, it may be due to Amazon EC2 patching occurring unexpectedly during the provisioning that occurs after instance launch.
 
 `AdDomainAdminNode CREATE_FAILED  Failed to receive 1 resource signal(s) within the specified duration`
 
@@ -440,7 +441,7 @@ Methods to determine the cause of the failure include the following
 
 * check the SSM State Manager to see if patching is configured and if it is set for "all instances"
 * check the SSM RunCommand/Automation execution history to see if an execution of a potentially patching related SSM document coincides with an instance launch
-* determine from local instance logging if the instance rebooted during provisioning, the instance log files to check are noted in the section Log files on the environment EC2 instances
+* determine from local instance logging if the instance rebooted during provisioning, the instance log files to check are noted in the section Log files on the environment Amazon EC2 instances
 
 If patching is determined to be the cause, the remediation is to delay patching for the RES instances for at least 15-minutes after launch.
 
@@ -448,7 +449,7 @@ If patching is determined to be the cause, the remediation is to delay patching 
 
 ## A Snapshot has a status of Failed
 
-On the RES Snapshots page, if a snapshot has a status of Failed, the cause can be determined by going to the CloudWatch log group for the cluster-manager for the time that the error occurred.
+On the RES Snapshots page, if a snapshot has a status of Failed, the cause can be determined by going to the Amazon CloudWatch log group for the cluster-manager for the time that the error occurred.
 
 `[2023-11-19 03:39:20,208] [INFO] [snapshots-service] creating snapshot in S3 Bucket:`
   `asdf at path s31`
@@ -461,20 +462,20 @@ On the RES Snapshots page, if a snapshot has a status of Failed, the cause can b
 
 ## Load balancer target groups without healthy instances
 
-If issues such as server error messages are appearing in the UI or desktop sessions cannot connect, that may indicate an issue in the infrastructure EC2 instances. 
+If issues such as server error messages are appearing in the UI or desktop sessions cannot connect, that may indicate an issue in the infrastructure Amazon EC2 instances. 
 
-The methods to determine the source of the issue are to first check the EC2 console for any EC2 instances that appear to 
-be repeatedly terminating and being replaced by new instances. If that is the case, checking the CloudWatch logs may determine the cause.
+The methods to determine the source of the issue are to first check the Amazon EC2 console for any Amazon EC2 instances that appear to 
+be repeatedly terminating and being replaced by new instances. If that is the case, checking the Amazon CloudWatch logs may determine the cause.
 
-Another method is check the load balancers in the system. An indication that there may be system issues is if any load balancers, found on the EC2 console, do not show any healthy instances registered.
+Another method is check the load balancers in the system. An indication that there may be system issues is if any load balancers, found on the Amazon EC2 console, do not show any healthy instances registered.
 
 An example of a normal appearance is in the following:
 
 ![res-targetgroup-01](https://github.com/aws/res/assets/72112732/af5e3bb3-6ecb-4754-9f11-ca49f2714202)
 
-If the Healthy entry is 0, that indicates that no EC2 instance is available to process requests.
+If the Healthy entry is 0, that indicates that no Amazon EC2 instance is available to process requests.
 
-If the Unhealthy entry is non-0, that indicates that an EC2 instance may be cycling. This can be due to the installed applications software not passing health checks.
+If the Unhealthy entry is non-0, that indicates that an Amazon EC2 instance may be cycling. This can be due to the installed applications software not passing health checks.
 
 If both Healthy and Unhealthy entries are 0, that indicates a potential network misconfiguration. An example might be the public and private subnets do not have corresponding AZs. If this condition occurs, there may be additional text on the console indicating that network state exists.
 
@@ -482,9 +483,9 @@ If both Healthy and Unhealthy entries are 0, that indicates a potential network 
 
 ## A virtual desktop that was previously working is no longer able to connect successfully
 
-If a desktop connection closes or can no longer be connected to the issue may be due to the underlying EC2 instance failing or the EC2 instance has been terminated or stopped outside of the RES environment. The Admin UI status may continue to show a ready state but attempts to connect to it fail.
+If a desktop connection closes or can no longer be connected to the issue may be due to the underlying Amazon EC2 instance failing or the Amazon EC2 instance has been terminated or stopped outside of the RES environment. The Admin UI status may continue to show a ready state but attempts to connect to it fail.
 
-The AWS EC2 Console should be used to determine if the instance has been terminated or stopped. If stopped, try starting it again. If the state is terminate, another desktop will have to be created. Any data that was stored on the user home directory should still be available when the new instance starts.
+The Amazon EC2 Console should be used to determine if the instance has been terminated or stopped. If stopped, try starting it again. If the state is terminate, another desktop will have to be created. Any data that was stored on the user home directory should still be available when the new instance starts.
 
 If the previous failed instance still appears on the Admin UI, it may need to be terminated using the Admin UI.
 
@@ -504,7 +505,7 @@ The default limit for the number of virtual desktops that a user can launch is 5
 If a Windows desktop connection fails with the UI error “The connection has been closed. Transport error”,
 the cause can be due to an issue in the DCV server software related to certificate creation on the Windows instance.
 
-The CloudWatch log group <envname>/vdc/dcv-connection-gateway may log the connection attempt error with messages similar to the following
+The Amazon CloudWatch log group `<envname>/vdc/dcv-connection-gateway` may log the connection attempt error with messages similar to the following
 
 `Nov 24 20:24:27.631 DEBUG HTTP:Splicer Connection{id=9}:`
 `Websocket{session_id="1291e75f-7816-48d9-bbb2-7371b3b911cd"}:`
@@ -544,7 +545,7 @@ If this method resolves the issue and if new launches of Windows desktops produc
 
 If a desktop launch remains i the provisioning state in the Admin UI, this may be due to several reasons. 
 
-Methods to determine the cause including examining log files on the desktop instance for errors that might be causing the issue. This document contains a list of log files and CloudWatch log groups that contain relevant information in the section labelled Useful log and event information sources.
+Methods to determine the cause including examining log files on the desktop instance for errors that might be causing the issue. This document contains a list of log files and Amazon CloudWatch log groups that contain relevant information in the section labelled Useful log and event information sources.
 
 The following are potential causes of this issue.
 
@@ -555,12 +556,12 @@ AMIs ids taken from the AWS Marketplace may not work for RES desktop instances. 
 
 # Virtual Desktop Component
 
-## EC2 instance is repeatedly showing terminated in the console
+## Amazon EC2 instance is repeatedly showing terminated in the console
 
-If an infrastructure instance is repeatedly showing as terminated in the EC2 console, the cause is potentially configuration related. The potential cause may be dependent on the infrastructure instance type.
+If an infrastructure instance is repeatedly showing as terminated in the Amazon EC2 console, the cause is potentially configuration related. The potential cause may be dependent on the infrastructure instance type.
 The following are methods to determine the cause.
 
-If the vdc-controller instance is showing repeated terminated states in the EC2 console, this can be due to an incorrect Secret tag. Secrets that are maintained by RES have tags that are used as a part of the IAM access control policies attached to the infrastructure EC2 instances. If the vdc-controller is cycling and the following error appears in the CloudWatch log group, the cause may be that a secret has not been tagged correctly. Note that the secret needs to be tagged with the following:
+If the vdc-controller instance is showing repeated terminated states in the Amazon EC2 console, this can be due to an incorrect Secret tag. Secrets that are maintained by RES have tags that are used as a part of the IAM access control policies attached to the infrastructure Amazon EC2 instances. If the vdc-controller is cycling and the following error appears in the CloudWatch log group, the cause may be that a secret has not been tagged correctly. Note that the secret needs to be tagged with the following:
 
 `{`
     `"res:EnvironmentName": "< envname >" # e.g. "res-demo"`
@@ -600,9 +601,9 @@ Possible issues:
 
 ## Project does not appear in the pull down when editing the Software Stack to add it
 
-This issue may be related to the following issue associated with syncing the user account with AD. If this issue appears, check the cluster-manager CloudWatch log group for the error “[user-home-init] account not available yet. waiting for user to be synced” to determine if the cause is the same or related.
+This issue may be related to the following issue associated with syncing the user account with AD. If this issue appears, check the cluster-manager Amazon CloudWatch log group for the error “[user-home-init] account not available yet. waiting for user to be synced” to determine if the cause is the same or related.
 
-## cluster-manager CloudWatch log shows “[user-home-init] account not available yet. waiting for user to be synced” (where account is a user name)
+## cluster-manager Amazon CloudWatch log shows “[user-home-init] account not available yet. waiting for user to be synced” (where account is a user name)
 
 The SQS subscriber is busy and stuck in an infinite loop because it cannot get to the user account. This code is triggered when trying to create a home filesystem for a user during user sync.
 
