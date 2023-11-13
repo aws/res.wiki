@@ -143,13 +143,13 @@ This section contains screenshots of the system operating in various states.
 
 The Amazon EC2 console, when no desktops are running, will typically look similar to the following. The instances that are show are the RES infrastructure Amazon EC2 hosts. The prefix in the name of the instances will be the RES environment name.
 
-![res-ec2-01](https://github.com/aws/res/assets/72112732/eb971827-7569-45ae-8842-b6af5299ff3d)
+![res-ec2-01](https://github.com/aws/res/assets/72112732/0e33ce13-b192-4cf1-bd7b-bbaf14d48af6)
 
 ### Infrastructure hosts and virtual desktops
 
 The Amazon EC2 console when virtual desktops are running, they will appear similar to the following. In this case, the virtual desktops are noted in red. The suffix to the instance name will be the user that created the desktop. The name in the center will be the Session Name set at launch time and will be either be the default MyDesktop or the name set by the user.
 
-![res-ec2-02](https://github.com/aws/res/assets/72112732/af444d4c-c4ae-402d-a203-4637ce54ce01)
+![res-ec2-02](https://github.com/aws/res/assets/72112732/67bfe516-48d9-44c4-ace5-906a2ecb569d)
 
 ### Hosts in a terminated state
 
@@ -157,7 +157,7 @@ When the Amazon EC2 console shows terminated instances, they will generally be d
 
 The following show desktop instances that have been terminated.
 
-![res-ec2-03](https://github.com/aws/res/assets/72112732/986d1de8-519b-4dad-8360-da94ba3b55b8)
+![res-ec2-03](https://github.com/aws/res/assets/72112732/b1a6e146-fe3a-470b-a689-b8f92ca19218)
 
 ### Useful Active Directory (AD) related commands for reference
 
