@@ -102,14 +102,8 @@ An example of the Dashboard might appear as follows.
 ### CloudFormation Stacks
 
 The CloudFormation stacks created during environment creation contain resources, event, and output information associated with the configuration of the environment.
-For each of the stacks, the Events, Resources, and Outputs tab can be referred to for information about the stacks.
 
-Batteries Included (BI) stacks
-* < envname >
-* < envname >-Networking
-* < envname >-DirectoryService
-* < envname >-Storage
-* < envname >-WindowsManagementHost
+For each of the stacks, the Events, Resources, and Outputs tab can be referred to for information about the stacks.
 
 RES stacks
 * < envname >-bootstrap
@@ -122,6 +116,13 @@ RES stacks
 * < envname >-cluster-manager
 * < envname >-vdc
 * < envname >-bastion-host
+
+Demo Environment Stack (If you are deploying a demo environment and do not have these external resources available, you can use AWS High Performance Compute recipes to generate resources for a demo environment.)
+* < envname >
+* < envname >-Networking
+* < envname >-DirectoryService
+* < envname >-Storage
+* < envname >-WindowsManagementHost
 
 ### System failures due to an issue and reflected by Amazon EC2 Auto Scaling Group Activity
 
@@ -378,8 +379,8 @@ If the email address is incorrect or the email account cannot be accessed, the R
 
 If there are Amazon EC2 instances that have the < envname > name prefix are appearing as terminated and being replaced with new instances, there may be an issue with the network or AD configuration.
 
-**When using Batteries Included**
-If the Batteries Included stack was used, confirm that the VPC, private, and public subnets, and other parameters selected during the RES installation were created by the BI stack. If other existing resources were used, there may be a issue with the RES resources not being able to communicate with each other, the AD, or other AWS services.
+**When using Demo Environment Stack (If you are deploying a demo environment and do not have these external resources available, you can use AWS High Performance Compute recipes to generate resources for a demo environment.)**
+If the Demo Environment Stack was used, confirm that the VPC, private, and public subnets, and other parameters selected during the RES installation were created by the BI stack. If other existing resources were used, there may be a issue with the RES resources not being able to communicate with each other, the AD, or other AWS services.
 
 If any of the selections were incorrect, it may be necessary to delete the RES stack and recreate it.
 
@@ -431,9 +432,9 @@ It is possible that, for the region selected, a capacity issue may occur that mi
 
 If that occurs, potential resolutions can be to delete the environment and retry the create. The issue may be transient and attempting again might successfully create. An alternative is to create the environment in a different region.
 
-## Batteries Included stack creation fails with AdDomainAdminNode CREATE_FAILED
+## Demo Environment Stack stack creation fails with AdDomainAdminNode CREATE_FAILED
 
-If the Batteries Included stack creation fails with an error similar to the following, it may be due to Amazon EC2 patching occurring unexpectedly during the provisioning that occurs after instance launch.
+If the Demo Environment Stack stack creation fails with an error similar to the following, it may be due to Amazon EC2 patching occurring unexpectedly during the provisioning that occurs after instance launch.
 
 `AdDomainAdminNode CREATE_FAILED  Failed to receive 1 resource signal(s) within the specified duration`
 
