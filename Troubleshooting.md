@@ -165,21 +165,20 @@ The following show desktop instances that have been terminated.
 
 The following are examples of ldap related commands that can be entered on infrastructure hosts to view AD configuration related information. The domain and other parameters used should reflect those entered at environment creation time.
 
-ldapsearch "(cn=AWS Delegated Add Workstations To Domain Users)" -x -h corp.res.com 
-    -b "DC=corp,DC=res,DC=com" -D "CN=Admin,OU=Users,OU=CORP,DC=corp,DC=res,DC=com" 
-    -w <password>
+`ldapsearch "(cn=AWS Delegated Add Workstations To Domain Users)" -x -h corp.res.com `
+    `-b "DC=corp,DC=res,DC=com" -D "CN=Admin,OU=Users,OU=CORP,DC=corp,DC=res,DC=com" `
+    `-w <password>`
 
-
-ldapsearch "(&(objectClass=group))" -x -h corp.res.com 
-  -b "DC=corp,DC=res,DC=com" -D "CN=Admin,OU=Users,OU=CORP,DC=corp,DC=res,DC=com" 
-  -w <password>
+`ldapsearch "(&(objectClass=group))" -x -h corp.res.com `
+  `-b "DC=corp,DC=res,DC=com" -D "CN=Admin,OU=Users,OU=CORP,DC=corp,DC=res,DC=com" `
+  `-w <password>`
 
 ## Windows DCV debugging
 
 On a Windows desktop, list the session associated with it using the following
 
-PS C:\Windows\System32\config\systemprofile\AppData\Local\NICE\dcv> & 'C:\Program Files\NICE\DCV\Server\bin\dcv.exe'list-sessions
-Session: 'a7953489-9dbf-492b-8135-7709dccc4cab' (owner:admin2 type:console name:windows1)
+`PS C:\Windows\System32\config\systemprofile\AppData\Local\NICE\dcv> & 'C:\Program Files\NICE\DCV\Server\bin\dcv.exe'list-sessions`
+`Session: 'a7953489-9dbf-492b-8135-7709dccc4cab' (owner:admin2 type:console name:windows1)`
 
 ## Find NICE DCV Version Information
 
@@ -187,26 +186,25 @@ NICE DCV is utilized for virtual desktop sessions. https://aws.amazon.com/hpc/dc
 
 Linux
 
-[root@ip-10-3-157-194 ~]# /usr/bin/dcv version
+`[root@ip-10-3-157-194 ~]# /usr/bin/dcv version`
 
-NICE DCV 2023.0 (r14852)
-Copyright (C) 2010-2023 NICE s.r.l.
-All rights reserved.
+`NICE DCV 2023.0 (r14852)`
+`Copyright (C) 2010-2023 NICE s.r.l.`
+`All rights reserved.`
 
-This product is protected by copyright and
-licenses restricting use, copying, distribution, and decompilation.
+`This product is protected by copyright and`
+`licenses restricting use, copying, distribution, and decompilation.`
 
 Windows
 
-PS C:\Windows\System32\config\systemprofile\AppData\Local\NICE\dcv> & 'C:\Program Files\NICE\DCV\Server\bin\dcv.exe' version
+`PS C:\Windows\System32\config\systemprofile\AppData\Local\NICE\dcv> & 'C:\Program Files\NICE\DCV\Server\bin\dcv.exe' version`
 
-NICE DCV 2023.0 (r15065)
-Copyright (C) 2010-2023 NICE s.r.l.
-All rights reserved.
+`NICE DCV 2023.0 (r15065)`
+`Copyright (C) 2010-2023 NICE s.r.l.`
+`All rights reserved.`
 
-This product is protected by copyright and
-licenses restricting use, copying, distribution, and decompilation.
-
+`This product is protected by copyright and`
+`licenses restricting use, copying, distribution, and decompilation.`
 
 
 
