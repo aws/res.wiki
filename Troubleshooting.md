@@ -67,33 +67,33 @@ Another method of monitoring for issues is to create CloudWatch Dashboards that 
 
 An example is to create a widget that counts the occurrence of the strings error and ERROR and graph them as lines. This method makes it easier to detect the occurrence of potential issues or trends indicating a pattern change has occurred.
 
-The following is an example of that for the infrastructure hosts. To use this, concatenate the query lines and replace the <envname> and <region> attributes with the appropriate values.
+The following is an example of that for the infrastructure hosts. To use this, concatenate the query lines and replace the < envname > and < region > attributes with the appropriate values.
 
-	{
-	    "widgets": [
-	        {
-	            "type": "log",	
-	            "x": 0,
-	            "y": 0,
-	            "width": 24,
-	            "height": 6,
-	            "properties": {
-	                "query": "SOURCE '/<envname>/vdc/controller' | 
-	                    SOURCE '/<envname>/cluster-manager' | 
-	                    SOURCE '/<envname>/vdc/dcv-broker' | 
-	                    SOURCE '/<envname>/vdc/dcv-connection-gateway' | 
-	                    fields @timestamp, @message, @logStream, @log\n| 
-	                    filter @message like /(?i)(error|ERROR)/\n| 
-	                    sort @timestamp desc| 
-	                    stats count() by bin(30s)",
-	                "region": "<region>",
-	                "title": "infrastructure hosts",
-	                "view": "timeSeries",
-	                "stacked": false
-	            }
-	        }
-	    ]
-	}
+`	{`
+	    `"widgets": [`
+	        `{`
+	            `"type": "log",	`
+	            `"x": 0,`
+	            `"y": 0,`
+	            `"width": 24,`
+	            `"height": 6,`
+	            `"properties": {`
+	                `"query": "SOURCE '/< envname >/vdc/controller' | `
+	                    `SOURCE '/< envname >/cluster-manager' | `
+	                    `SOURCE '/< envname >/vdc/dcv-broker' | `
+	                    `SOURCE '/< envname >/vdc/dcv-connection-gateway' | `
+	                    `fields @timestamp, @message, @logStream, @log\n| `
+	                    `filter @message like /(?i)(error|ERROR)/\n| `
+	                    `sort @timestamp desc| `
+	                    `stats count() by bin(30s)",`
+	                `"region": "< region >",`
+	                `"title": "infrastructure hosts",`
+	                `"view": "timeSeries",`
+	                `"stacked": false`
+	            `}`
+	        `}`
+	    `]`
+	`}`
 	
 	An example of the Dashboard might appear as follows.
 
@@ -106,22 +106,22 @@ For each of the stacks, the Events, Resources, and Outputs tab can be referred t
 
 Batteries Included (BI) stacks
 * < envname >
-* <envname>-Networking
-* <envname>-DirectoryService
-* <envname>-Storage
-* <envname>-WindowsManagementHost
+* < envname >-Networking
+* < envname >-DirectoryService
+* < envname >-Storage
+* < envname >-WindowsManagementHost
 
 RES stacks
-* <envname>-bootstrap
-* <envname>-cluster
-* <envname>-metrics
-* <envname>-directoryservice
-* <envname>-identity-provider
-* <envname>-analytics
-* <envname>-shared-storage
-* <envname>-cluster-manager
-* <envname>-vdc
-* <envname>-bastion-host
+* < envname >-bootstrap
+* < envname >-cluster
+* < envname >-metrics
+* < envname >-directoryservice
+* < envname >-identity-provider
+* < envname >-analytics
+* < envname >-shared-storage
+* < envname >-cluster-manager
+* < envname >-vdc
+* < envname >-bastion-host
 
 ### System failures due to an issue and reflected by EC2 Auto Scaling Group Activity
 
