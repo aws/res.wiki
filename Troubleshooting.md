@@ -105,15 +105,13 @@ The CloudFormation stacks created during environment creation contain resources,
 For each of the stacks, the Events, Resources, and Outputs tab can be referred to for information about the stacks.
 
 Batteries Included (BI) stacks
-
-* <envname>
+* < envname >
 * <envname>-Networking
 * <envname>-DirectoryService
 * <envname>-Storage
 * <envname>-WindowsManagementHost
 
 RES stacks
-
 * <envname>-bootstrap
 * <envname>-cluster
 * <envname>-metrics
