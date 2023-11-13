@@ -61,7 +61,7 @@ Those groups will be named as follows:
 
 When examining log groups, it can be helpful to filter using upper and lower case strings such as the following. This will output only those messages containing the noted strings.
 
-    ?"ERROR" ?"error"
+`?"ERROR" ?"error"`
 
 Another method of monitoring for issues is to create CloudWatch Dashboards that contain widgets displaying the data of interest.
 
@@ -69,33 +69,33 @@ An example is to create a widget that counts the occurrence of the strings error
 
 The following is an example of that for the infrastructure hosts. To use this, concatenate the query lines and replace the < envname > and < region > attributes with the appropriate values.
 
-`	{`
-	    `"widgets": [`
-	        `{`
-	            `"type": "log",	`
-	            `"x": 0,`
-	            `"y": 0,`
-	            `"width": 24,`
-	            `"height": 6,`
-	            `"properties": {`
-	                `"query": "SOURCE '/< envname >/vdc/controller' | `
-	                    `SOURCE '/< envname >/cluster-manager' | `
-	                    `SOURCE '/< envname >/vdc/dcv-broker' | `
-	                    `SOURCE '/< envname >/vdc/dcv-connection-gateway' | `
-	                    `fields @timestamp, @message, @logStream, @log\n| `
-	                    `filter @message like /(?i)(error|ERROR)/\n| `
-	                    `sort @timestamp desc| `
-	                    `stats count() by bin(30s)",`
-	                `"region": "< region >",`
-	                `"title": "infrastructure hosts",`
-	                `"view": "timeSeries",`
-	                `"stacked": false`
-	            `}`
-	        `}`
-	    `]`
-	`}`
+`{`
+    `"widgets": [`
+        `{`
+            `"type": "log",`
+            `"x": 0,`
+            `"y": 0,`
+            `"width": 24,`
+            `"height": 6,`
+            `"properties": {`
+                `"query": "SOURCE '/<envname>/vdc/controller' | `
+                    `SOURCE '/<envname>/cluster-manager' | `
+                    `SOURCE '/<envname>/vdc/dcv-broker' | `
+                    `SOURCE '/<envname>/vdc/dcv-connection-gateway' | `
+                    `fields @timestamp, @message, @logStream, @log\n| `
+                    `filter @message like /(?i)(error|ERROR)/\n| `
+                    `sort @timestamp desc| `
+                    `stats count() by bin(30s)",`
+                `"region": "<region>",`
+                `"title": "infrastructure hosts",`
+                `"view": "timeSeries",`
+                `"stacked": false`
+            `}`
+        `}`
+    `]`
+`}`
 	
-	An example of the Dashboard might appear as follows.
+An example of the Dashboard might appear as follows.
 
 <img width="1440" alt="res-cw-01" src="https://github.com/aws/res/assets/72112732/666c71f9-05f1-4849-8894-ab173ca05c33">
 
@@ -319,3 +319,237 @@ This situation indicates a misconfiguration of your SSO integration. To determin
     * Verify that the  sso configuration values are correct
     * If wrong, manually set the sso_enabled key’s value to false in DDB
     * Go back to the UI and you will be able to re-configure SSO
+
+## Login using the breakglass user clusetradmin after SSO is enabled
+
+Access the env with the parameter sso=false as `<env-url>?sso=false`
+
+# Identity Management
+
+## I added a user in AD and cannot see them in RES
+
+The AD sync needs to be triggered. The AD Sync process is a scheduled event where once an hour, the default schedule, a Lambda runs that performs the sync of the AD with the RES environment.
+
+If changes such as users or groups, there may be a lag until the next AD Sync process executes. To trigger it manually, perform the following at the AWS Lambda console
+
+* search for the Lambda named `< env-name >-cluster-manager-scheduled-ad-sync`
+* select the Test tab
+* search for the test event named CloudWatch
+* the content should be similar to the following=
+
+`{`
+  `"id": "cdc73f9d-aea9-11e3-9d5a-835b769c0d9c",`
+  `"detail-type": "Scheduled Event",`
+  `"source": "aws.events",`
+  `"account": "123456789012",`
+  `"time": "1970-01-01T00:00:00Z",`
+  `"region": "us-west-2",`
+  `"resources": [`
+    `"arn:aws:events:us-east-1:123456789012:rule/ExampleRule"`
+  `],`
+  `"detail": {}`
+`}`
+
+* save that event to a new name
+* select Test to trigger the execution
+* the CloudWatch Log group called < env-name >-cluster-manager should show the execution of the sync process
+
+## As an admin, I don’t see a user that is a part of Active Directory in the list of users when creating session
+
+Sessions can only be created for active users. Active users are users who have logged into the environment at least once.
+
+## Error appearing in the cluster-manager CloudWatch log 
+
+2023-10-31T18:03:12.942-07:00    ldap.SIZELIMIT_EXCEEDED: {'msgtype': 100, 'msgid': 11, 'result': 4, 'desc': 'Size limit exceeded', 'ctrls': []}
+
+If this error is appearing in the cluster-manager CloudWatch log it may indicate that too many user records are being returned in an ldap search. The mitigation is to change the configure of the IDP to increase the limit for the number of results returned in an ldap search.
+
+# Install
+
+## The CloudFormation stacks created successfully but the email invitation was not received
+
+If an invitation email was not received after the CloudFormation stacks were successfully created the cause can be narrowed down by checking the following
+
+**Confirm the email address parameter was entered correctly**
+
+If the email address is incorrect or the email account cannot be accessed, the RES environment should be deleted and recreated.
+
+**Check the EC2 console for evidence of cycling instances**
+
+If there are EC2 instances that have the < envname > name prefix are appearing as terminated and being replaced with new instances, there may be an issue with the network or AD configuration.
+
+**When using Batteries Included**
+If the Batteries Included stack was used, confirm that the VPC, private, and public subnets, and other parameters selected during the RES installation were created by the BI stack. If other existing resources were used, there may be a issue with the RES resources not being able to communicate with each other, the AD, or other AWS services.
+
+If any of the selections were incorrect, it may be necessary to delete the RES stack and recreate it.
+
+**When using existing resources**
+If external existing resources were entered during the RES environment creation, confirm that the networking and AD match the expected configurations.
+
+With either environment creation type, confirming that the infrastructure instances successfully joined the AD domain is critical. An example of a method to do that is to open an SSM Session to the instance and try the following. If no output appears, that indicates an issue with the AD configuration.
+
+# realm list
+corp.res.com
+  type: kerberos
+  realm-name: CORP.RES.COM
+  domain-name: corp.res.com
+  configured: kerberos-member
+  server-software: active-directory
+  client-software: sssd
+  required-package: oddjob
+  required-package: oddjob-mkhomedir
+  required-package: sssd
+  required-package: adcli
+  required-package: samba-common-tools
+  login-formats: %U
+  login-policy: allow-realm-logins
+
+## The <env-name>-vdc CloudFormation stack failed to delete due to a vdcdcvhostsecuritygroup error
+
+If an environment deletion fails due a dependent object error such as a the vdcdcvhostsecuritygroup, this may be due to an EC2 instance having been launched using the AWS console into a RES created subnet or using a RES created security group.
+The resolution is to check all EC2 instances to determine if any where launched in this manner, terminate any found, and resume the environment deletion.
+
+## When trying to create an environment, this error appeared for the CIDR block provided as a parameter
+
+`Received response status [FAILED] from custom resource. Message returned: failed to update cluster prefix list: An error occurred (InvalidParameterValue) when calling the ModifyManagedPrefixList operation: The specified CIDR (52.94.133.132/24) is not valid. For example, specify a CIDR in the following form: 10.0.0.0/16.`
+
+The expected format should be x.x.x.0/24 or x.x.x.0/32
+
+## Certificate expiration date
+
+How to check the expiration date of a certificate. This example is from an aml2 virtual desktop instance.
+
+`root@ip-17-0-128-66 dcv]# openssl x509 -enddate -noout -in /var/lib/dcv/.config/NICE/dcv/dcv.pem`
+
+`notAfter=Aug 22 17:44:37 2024 GMT`
+
+## CloudFormation stack creation failure during environment creation
+
+Environment creation involves a number of resources being created through a series of operations.
+It is possible that, for the region selected, a capacity issue may occur that might cause a CloudFormation stack creation to fail.
+
+If that occurs, potential resolutions can be to delete the environment and retry the create. The issue may be transient and attempting again might successfully create. An alternative is to create the environment in a different region.
+
+## Batteries Included stack creation fails with AdDomainAdminNode CREATE_FAILED
+
+If the Batteries Included stack creation fails with an error similar to the following, it may be due to EC2 patching occurring unexpectedly during the provisioning that occurs after instance launch.
+
+`AdDomainAdminNode CREATE_FAILED  Failed to receive 1 resource signal(s) within the specified duration`
+
+Methods to determine the cause of the failure include the following
+
+* check the SSM State Manager to see if patching is configured and if it is set for "all instances"
+* check the SSM RunCommand/Automation execution history to see if an execution of a potentially patching related SSM document coincides with an instance launch
+* determine from local instance logging if the instance rebooted during provisioning, the instance log files to check are noted in the section Log files on the environment EC2 instances
+
+If patching is determined to be the cause, the remediation is to delay patching for the RES instances for at least 15-minutes after launch.
+
+# Snapshots
+
+## A Snapshot has a status of Failed
+
+On the RES Snapshots page, if a snapshot has a status of Failed, the cause can be determined by going to the CloudWatch log group for the cluster-manager for the time that the error occurred.
+
+`[2023-11-19 03:39:20,208] [INFO] [snapshots-service] creating snapshot in S3 Bucket:`
+  `asdf at path s31`
+`[2023-11-19 03:39:20,381] [ERROR] [snapshots-service] An error occurred while`
+  `creating the snapshot: An error occurred (TableNotFoundException)`
+  `when calling the UpdateContinuousBackups operation: `
+  `Table not found: res-demo.accounts.sequence-config`
+
+# Infrastructure
+
+## Load balancer target groups without healthy instances
+
+If issues such as server error messages are appearing in the UI or desktop sessions cannot connect, that may indicate an issue in the infrastructure EC2 instances. 
+
+The methods to determine the source of the issue are to first check the EC2 console for any EC2 instances that appear to 
+be repeatedly terminating and being replaced by new instances. If that is the case, checking the CloudWatch logs may determine the cause.
+
+Another method is check the load balancers in the system. An indication that there may be system issues is if any load balancers, found on the EC2 console, do not show any healthy instances registered.
+
+An example of a normal appearance is in the following:
+
+![res-targetgroup-01](https://github.com/aws/res/assets/72112732/af5e3bb3-6ecb-4754-9f11-ca49f2714202)
+
+If the Healthy entry is 0, that indicates that no EC2 instance is available to process requests.
+
+If the Unhealthy entry is non-0, that indicates that an EC2 instance may be cycling. This can be due to the installed applications software not passing health checks.
+
+If both Healthy and Unhealthy entries are 0, that indicates a potential network misconfiguration. An example might be the public and private subnets do not have corresponding AZs. If this condition occurs, there may be additional text on the console indicating that network state exists.
+
+# Launching Virtual Desktops
+
+## A virtual desktop that was previously working is no longer able to connect successfully
+
+If a desktop connection closes or can no longer be connected to the issue may be due to the underlying EC2 instance failing or the EC2 instance has been terminated or stopped outside of the RES environment. The Admin UI status may continue to show a ready state but attempts to connect to it fail.
+
+The AWS EC2 Console should be used to determine if the instance has been terminated or stopped. If stopped, try starting it again. If the state is terminate, another desktop will have to be created. Any data that was stored on the user home directory should still be available when the new instance starts.
+
+If the previous failed instance still appears on the Admin UI, it may need to be terminated using the Admin UI.
+
+## I am only able to launch 5 virtual desktops
+
+The default limit for the number of virtual desktops that a user can launch is 5. This can be changed by an admin using the Admin UI as follows
+
+* go to **eVDI Settings**
+* select the **Server **tab
+* in the **DCV Session** panel, click on the edit icon on the right
+* change the value in **Allowed Sessions Per User** to the desired new value
+* click Submit
+* refresh the page to confirm that the new setting is in place
+
+## Desktop Windows connect attempts fail with “The connection has been closed. Transport error”
+
+If a Windows desktop connection fails with the UI error “The connection has been closed. Transport error”,
+the cause can be due to an issue in the DCV server software related to certificate creation on the Windows instance.
+
+The CloudWatch log group <envname>/vdc/dcv-connection-gateway may log the connection attempt error with messages similar to the following
+
+`Nov 24 20:24:27.631 DEBUG HTTP:Splicer Connection{id=9}:`
+`Websocket{session_id="1291e75f-7816-48d9-bbb2-7371b3b911cd"}:`
+`Resolver lookup{client_ip=Some(52.94.36.19) `
+`session_id="1291e75f-7816-48d9-bbb2-7371b3b911cd"`
+ `protocol_type=WebSocket extension_data=None}:NoStrictCertVerification: `
+ `Additional stack certificate (0): [s/n: 0E9E9C4DE7194B37687DC94D2C0F5E94AF0DD57E]`
+
+`Nov 24 20:25:15.384  INFO HTTP:Splicer Connection{id=21}:Websocket{`
+`session_id="d1d35954-f29d-4b3f-8c23-6a53303ebc3f"}: `
+`Connection initiated error: unreachable, server io error Custom { `
+`kind: InvalidData, error:`
+`General("Invalid certificate: certificate has expired (code: 10)") }`
+
+`Nov 24 20:25:15.384  WARN HTTP:Splicer Connection{id=21}:`
+`Websocket{session_id="d1d35954-f29d-4b3f-8c23-6a53303ebc3f"}: `
+`Error in websocket connection: Server unreachable: Server error: IO error: `
+`unexpected error: Invalid certificate: certificate has expired (code: 10)`
+
+If this occurs,  a resolution may be to use the SSM Session Manager to open a connection to the Windows instance and remove the following 2 certificate related files.
+
+`PS C:\Windows\system32\config\systemprofile\AppData\Local\NICE\dcv> dir`
+
+    `Directory: C:\Windows\system32\config\systemprofile\AppData\Local\NICE\dcv`
+
+
+`Mode                LastWriteTime         Length Name`
+`----                -------------         ------ ----`
+`-a----         8/4/2022  12:59 PM           1704 dcv.key`
+`-a----         8/4/2022  12:59 PM           1265 dcv.pem`
+
+The files should be automatically recreated and a subsequent connection attempt may be successful.
+
+If this method resolves the issue and if new launches of Windows desktops produce the same error, use the Create Software Stack function to create a new Windows software stack of the fixed instance with the regenerated certificate files. That may produce a Windows software stack that can be used for successful launches and connections.
+
+## Desktop launch does not leave the provisioning state
+
+If a desktop launch remains i the provisioning state in the Admin UI, this may be due to several reasons. 
+
+Methods to determine the cause including examining log files on the desktop instance for errors that might be causing the issue. This document contains a list of log files and CloudWatch log groups that contain relevant information in the section labelled Useful log and event information sources.
+
+The following are potential causes of this issue.
+
+* AMI id used has been registered as a software-stack but is not supported by RES
+
+The bootstrap provisioning script failed to complete because the AMI does not have the expected configuration or tooling required. The log files on the instance, such as `/root/bootstrap/logs/` on a Linux instance may contain useful information regarding this.
+AMIs ids taken from the AWS Marketplace may not work for RES desktop instances. They require testing to confirm if they are supported.
+
