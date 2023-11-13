@@ -97,7 +97,7 @@ The following is an example of that for the infrastructure hosts. To use this, c
 	
 An example of the Dashboard might appear as follows.
 
-<img width="1440" alt="res-cw-01" src="https://github.com/aws/res/assets/72112732/666c71f9-05f1-4849-8894-ab173ca05c33">
+<img width="1440" alt="res-cw-01" src="https://github.com/aws/res/assets/72112732/064d365b-52d4-4529-ab1e-82f71fea7536">
 
 ### CloudFormation Stacks
 
