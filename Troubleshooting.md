@@ -611,7 +611,7 @@ The cause of not being able to get to the user account may be that RES was not c
 
 ## Windows desktop on login attempt says “Your account has been disabled. Please see your administrator”
 
-<img width="723" alt="res-windows-disabled-01" src="https://github.com/aws/res/assets/72112732/426e204c-6417-4e75-8a3d-2980b09a26f1">
+<img width="723" alt="res-windows-disabled-01" src="https://github.com/aws/res/assets/72112732/97ceeb57-6b3a-49ef-814e-6e2790cba452">
 
 If the user is unable to log back in to a locked screen, this may indicate that the user has been disabled in the AD configured for RES after having successfully signed on via SSO.
 
