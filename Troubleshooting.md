@@ -69,31 +69,31 @@ An example is to create a widget that counts the occurrence of the strings error
 
 The following is an example of that for the infrastructure hosts. To use this, concatenate the query lines and replace the < envname > and < region > attributes with the appropriate values.
 
-`{`
-    `"widgets": [`
-        `{`
-            `"type": "log",`
-            `"x": 0,`
-            `"y": 0,`
-            `"width": 24,`
-            `"height": 6,`
-            `"properties": {`
-                `"query": "SOURCE '/<envname>/vdc/controller' | `
-                    `SOURCE '/<envname>/cluster-manager' | `
-                    `SOURCE '/<envname>/vdc/dcv-broker' | `
-                    `SOURCE '/<envname>/vdc/dcv-connection-gateway' | `
-                    `fields @timestamp, @message, @logStream, @log\n| `
-                    `filter @message like /(?i)(error|ERROR)/\n| `
-                    `sort @timestamp desc| `
-                    `stats count() by bin(30s)",`
-                `"region": "<region>",`
-                `"title": "infrastructure hosts",`
-                `"view": "timeSeries",`
-                `"stacked": false`
-            `}`
-        `}`
-    `]`
-`}`
+    {
+        "widgets": [
+            {
+                "type": "log",
+                "x": 0,
+                "y": 0,
+                "width": 24,
+                "height": 6,
+                "properties": {
+                    "query": "SOURCE '/<envname>/vdc/controller' | 
+                        SOURCE '/<envname>/cluster-manager' | 
+                        SOURCE '/<envname>/vdc/dcv-broker' | 
+                       SOURCE '/<envname>/vdc/dcv-connection-gateway' | 
+                        fields @timestamp, @message, @logStream, @log\n| 
+                        filter @message like /(?i)(error|ERROR)/\n| 
+                        sort @timestamp desc| 
+                        stats count() by bin(30s)",
+                    "region": "<region>",
+                    "title": "infrastructure hosts",
+                    "view": "timeSeries",
+                    "stacked": false
+                }
+            }
+        ]
+    }
 	
 An example of the Dashboard might appear as follows.
 
@@ -492,7 +492,7 @@ If the previous failed instance still appears on the Admin UI, it may need to be
 
 The default limit for the number of virtual desktops that a user can launch is 5. This can be changed by an admin using the Admin UI as follows
 
-* go to **eVDI Settings**
+* go to **Desktop Settings**
 * select the **Server **tab
 * in the **DCV Session** panel, click on the edit icon on the right
 * change the value in **Allowed Sessions Per User** to the desired new value
@@ -567,7 +567,7 @@ If the vdc-controller instance is showing repeated terminated states in the EC2 
     `"res:ModuleName": "virtual-desktop-controller"`
 `} `
 
-The CloudWatch log message for this error will appear similar to the following.
+The Amazon CloudWatch log message for this error will appear similar to the following.
 
 `An error occurred (AccessDeniedException) when calling the GetSecretValue`
 `operation: User: arn:aws:sts::160215750999:assumed-role/<envname>-vdc-gateway-role-us-east-1/i-043f76a2677f373d0 `
@@ -575,4 +575,113 @@ The CloudWatch log message for this error will appear similar to the following.
 `arn:aws:secretsmanager:us-east-1:160215750999:secret:Certificate-res-bi-Certs-5W9SPUXF08IB-F1sNRv `
 `because no identity-based policy allows the secretsmanager:GetSecretValue action`
 
-Check the tags on the EC2 instance and confirm that the match the above list.
+Check the tags on the Amazon EC2 instance and confirm that the match the above list.
+
+## vdc-controller instance is cycling due to failing to join AD / eVDI module shows Failed API Health Check
+
+If the eVDI module is failing it’s health check, it will show the following in the Environment Status section.
+
+![res-models](https://github.com/aws/res/assets/72112732/284e2883-42b9-449f-8d26-e8b6207d2194)
+
+In this case, the general path for debugging is to connect to the instance and then run the following command to see the logs:
+
+`sudo su -`
+`cat /root/bootstrap/logs/userdata.log`
+
+Possible issues:
+
+* If the logs say insuffecient permissions make sure the ServiceAccount username given at time of res stack creation is ServiceAccount. It should be Admin for time being.
+    * Can be updated in AWS Console →  Secrets Manager → <env_name>directoryserviceServiceAccountUsername → Retrieve plain text → edit
+    * Restart the cluster-manager instance after the above change. AWS Console → EC2 → <env_name>.cluster-manager → Connect → Session Manager → Connect → execute sudo /opt/idea/python/3.9.16/bin/supervisorctl restart all
+* If the username used was correct, and if the log’s say Invalid credentials the password you entered might be wrong.
+    * You can read the password you entered during env creation at AWS Console →  Secrets Manager → <env_name>directoryserviceServiceAccountPassword → Retrieve plain text
+    * If you are not sure about the password, you can verify by trying to connect to the AdDomainWindowsNode-<stack-name>-WindowsManagementHost. AWS Console → EC2 → Instances → AdDomainWindowsNode-<stack-name>-WindowsManagementHost → Connect → RDP Client → Connect using Fleet Manager → enter username as Admin and password as the found in the above step.
+    * If you cannot login, the password you gave during env creation is the wrong password.
+
+## Project does not appear in the pull down when editing the Software Stack to add it
+
+This issue may be related to the following issue associated with syncing the user account with AD. If this issue appears, check the cluster-manager CloudWatch log group for the error “[user-home-init] account not available yet. waiting for user to be synced” to determine if the cause is the same or related.
+
+## cluster-manager CloudWatch log shows “[user-home-init] account not available yet. waiting for user to be synced” (where account is a user name)
+
+The SQS subscriber is busy and stuck in an infinite loop because it cannot get to the user account. This code is triggered when trying to create a home filesystem for a user during user sync.
+
+The cause of not being able to get to the user account may be that RES was not configured correctly for the AD in use. An example might be that ServiceAccountUsername parameter, when using the BI/RES environment creation, is not the correct value such as using ServiceAccount instead of Admin.
+
+## Windows desktop on login attempt says “Your account has been disabled. Please see your administrator”
+
+<img width="723" alt="res-windows-disabled-01" src="https://github.com/aws/res/assets/72112732/426e204c-6417-4e75-8a3d-2980b09a26f1">
+
+If the user is unable to log back in to a locked screen, this may indicate that the user has been disabled in the AD configured for RES after having successfully signed on via SSO.
+
+The SSO login should fail if the user account has been disabled in AD.
+
+## DHCP Options issues with external/customer AD configuration
+
+In a configuration where the customer AD is being used with RES. If  the following error appears in the Windows session. frontend "The connection has been closed" Transport error.
+
+Check the dcv-connection-gateway Amazon CloudWatch log for something similar to the following:
+
+`Oct 28 00:12:30.626  INFO HTTP:Splicer Connection{id=263}:`
+`Websocket{session_id="96cffa6e-cf2e-410f-9eea-6ae8478dc08a"}: `
+`Connection initiated error: unreachable, server io error Custom `
+`{ kind: Uncategorized, error: `
+`"failed to lookup address information: Name or service not known" }`
+
+`Oct 28 00:12:30.626  WARN HTTP:Splicer Connection{id=263}:`
+`Websocket{session_id="96cffa6e-cf2e-410f-9eea-6ae8478dc08a"}:`
+ `Error in websocket connection: Server unreachable: Server error: IO error: `
+ `failed to lookup address information: Name or service not known`
+ 
+`Oct 28 00:12:30.627 DEBUG HTTP:Splicer Connection{id=263}: ConnectionGuard dropped`
+
+If you are using an AD domain controller for your DHCP Options for your own VPC, you need to
+
+1. Add AmazonProvidedDNS to the two domain controller IPs - if you don't , you will not be able to communicate with OpenSearch.
+2. Set the domain name to ec2.internal
+
+A example is listed below. Without this configuration, the Windows desktop will give you **Transport error **, because RES/DCV looks for ip-10-0-x-xx.ec2.internal hostname.
+
+![res-DHCP](https://github.com/aws/res/assets/72112732/01261fe0-4647-447e-aeb6-1c9eed5e9e29)
+
+A key aspect to be aware of is in RES, the OpenSearch database is necessary for the operation of the system. The “OpenSearch Configuration” section of the Administrator Guide contains more information about the OpenSearch database, what is stored in it, how to access and how to examine what it contains.
+
+Firefox error MOZILLA_PKIX_ERROR_REQUIRED_TLS_FEATURE_MISSING
+
+When using Firefox web browser, the customer might encounter the error message type MOZILLA_PKIX_ERROR_REQUIRED_TLS_FEATURE_MISSING when attempting to connect to a virtual desktop.
+
+The cause is that the RES web server is set up with TLS + Stapling On but is not responding with Stapling Validation (https://support.mozilla.org/en-US/questions/1372483)
+
+The customer can fix this by using the following instructions: https://really-simple-ssl.com/mozilla_pkix_error_required_tls_feature_missing
+
+# OpenSearch Database
+
+The OpenSearch database created as a part of the RES environment is accessible via the Admin UI Environment Management / Settings / Analytics page at the Dashboard URL link.
+
+Generally, direct access to OpenSearch will not be necessary in a RES environment.
+
+Should it be necessary, the OpenSearch database can be accessed and records viewed or modified using the OpenSearch Dev Tools console. This is assuming that the Administrator Guide OpenSearch Configuration section to configure the indices has been completed.
+
+## Getting a record in OpenSearch
+
+When using the Dev Tools console, an example of getting a specific record follows.
+
+`GET <envname>_vdc_software_stacks-40/_doc/ss-base-amazonlinux2-arm64-base`
+
+## Modifying a record in OpenSearch
+
+An example of a record update follows.
+
+`POST /<envname>_vdc_user_sessions-40/_update/c7c18071-b5a4-49dc-9bf8-562906eeedaa`
+`{`
+  `"doc": {`
+    `"attribute" : "value"`
+  `}`
+`}`
+
+## Deleting a record in OpenSearch
+
+An example of a delete record follows.
+
+`DELETE /<envname>_vdc_user_sessions-40/_doc/1ff3cd98-d2c1-40fb-b4b1-50159acc32d8`
+
