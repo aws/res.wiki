@@ -133,7 +133,7 @@ If so, use the related Amazon CloudWatch log group for the instance to determine
 
 The ASG console may show activity similar to the following if this issue is occurring.
 
-![res-targetgroup-01](https://github.com/aws/res/assets/72112732/c87ca824-b57a-44b3-afb9-056bdc109391)
+![res-targetgroup-01](https://github.com/aws/res/assets/72112732/6e2231da-260f-4b5c-be2c-fcec14d52f33)
 
 ## Typical Amazon EC2 Console Appearance
 
@@ -582,7 +582,7 @@ Check the tags on the Amazon EC2 instance and confirm that the match the above l
 
 If the eVDI module is failing it’s health check, it will show the following in the Environment Status section.
 
-![res-models](https://github.com/aws/res/assets/72112732/284e2883-42b9-449f-8d26-e8b6207d2194)
+![res-models](https://github.com/aws/res/assets/72112732/852ab6d5-2f44-4f20-8011-2015cd2261f4)
 
 In this case, the general path for debugging is to connect to the instance and then run the following command to see the logs:
 
