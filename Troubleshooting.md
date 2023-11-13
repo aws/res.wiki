@@ -553,3 +553,26 @@ The following are potential causes of this issue.
 The bootstrap provisioning script failed to complete because the AMI does not have the expected configuration or tooling required. The log files on the instance, such as `/root/bootstrap/logs/` on a Linux instance may contain useful information regarding this.
 AMIs ids taken from the AWS Marketplace may not work for RES desktop instances. They require testing to confirm if they are supported.
 
+# Virtual Desktop Component
+
+## EC2 instance is repeatedly showing terminated in the console
+
+If an infrastructure instance is repeatedly showing as terminated in the EC2 console, the cause is potentially configuration related. The potential cause may be dependent on the infrastructure instance type.
+The following are methods to determine the cause.
+
+If the vdc-controller instance is showing repeated terminated states in the EC2 console, this can be due to an incorrect Secret tag. Secrets that are maintained by RES have tags that are used as a part of the IAM access control policies attached to the infrastructure EC2 instances. If the vdc-controller is cycling and the following error appears in the CloudWatch log group, the cause may be that a secret has not been tagged correctly. Note that the secret needs to be tagged with the following:
+
+`{`
+    `"res:EnvironmentName": "< envname >" # e.g. "res-demo"`
+    `"res:ModuleName": "virtual-desktop-controller"`
+`} `
+
+The CloudWatch log message for this error will appear similar to the following.
+
+`An error occurred (AccessDeniedException) when calling the GetSecretValue`
+`operation: User: arn:aws:sts::160215750999:assumed-role/<envname>-vdc-gateway-role-us-east-1/i-043f76a2677f373d0 `
+`is not authorized to perform: secretsmanager:GetSecretValue on resource:`
+`arn:aws:secretsmanager:us-east-1:160215750999:secret:Certificate-res-bi-Certs-5W9SPUXF08IB-F1sNRv `
+`because no identity-based policy allows the secretsmanager:GetSecretValue action`
+
+Check the tags on the EC2 instance and confirm that the match the above list.
