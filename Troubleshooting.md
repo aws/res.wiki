@@ -643,7 +643,7 @@ If you are using an AD domain controller for your DHCP Options for your own VPC,
 
 A example is listed below. Without this configuration, the Windows desktop will give you **Transport error **, because RES/DCV looks for ip-10-0-x-xx.ec2.internal hostname.
 
-![res-DHCP](https://github.com/aws/res/assets/72112732/01261fe0-4647-447e-aeb6-1c9eed5e9e29)
+![res-DHCP](https://github.com/aws/res/assets/72112732/8908957f-0aee-4de3-9155-9d1dee844657)
 
 A key aspect to be aware of is in RES, the OpenSearch database is necessary for the operation of the system. The “OpenSearch Configuration” section of the Administrator Guide contains more information about the OpenSearch database, what is stored in it, how to access and how to examine what it contains.
 
