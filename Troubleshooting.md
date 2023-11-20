@@ -325,6 +325,19 @@ This situation indicates a misconfiguration of your SSO integration. To determin
 
 Access the env with the parameter sso=false as `<env-url>?sso=false`
 
+## I get "User not found" error when I try logging in
+
+This means that the user is present in AD and not present in Cognito. RES syncs users every hour, so if you added a user in AD recently, it might take some time to get the users synced to Cognito. Please wait for the clock to hit the 'o clock mark and check if the user gets added to Cognito.
+
+If the user is present in Cognito, follow these steps to log in:
+* Clear the browser cache for the last 1 hour 
+* Try logging in now
+
+If the user is not present in Cognito, follow these steps to debug:
+* Go to <env name>/cluster-manager/ log group in Cloudwatch and open the latest log
+* Look for "ad-sync" keyword and look for the reason why the user addition failed
+* In case some properties were missing on the user, you need to update the user properties in AD and wait for RES and Identity Center to sync the user before you login. RES syncs the users every hour while Identity Center's SLA is 4 hours.
+
 # Identity Management
 
 ## I added a user in AD and cannot see them in RES
