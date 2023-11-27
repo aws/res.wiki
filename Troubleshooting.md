@@ -669,6 +669,32 @@ The cause is that the RES web server is set up with TLS + Stapling On but is not
 
 The customer can fix this by using the following instructions: https://really-simple-ssl.com/mozilla_pkix_error_required_tls_feature_missing
 
+# Env deletion
+
+## res-xxx-cluster stack in ‘DELETE_FAILED’ state and cannot be deleted manually due to ‘Role is invalid or cannot be assumed’ error
+
+If you notice that the ‘res-xxx-cluster’ stack is in ‘DELETE_FAILED’ state and cannot be deleted manually, you can perform the following steps to delete it.
+
+If you see the stack in a ‘DELETE_FAILED’ state, first try to manually delete it. It may pop up a dialog confirming Delete Stack. Click 'Delete'.
+
+![image](https://github.com/aws/res/assets/67281829/a2c73cc6-b831-4b9e-ace2-20e680e49914)
+
+Sometimes, even if you delete all the required stack resources, you may still see the message to select resources to retain. In that case, select all the resources as the "resources to retain" and click ‘Delete’.
+
+You may see an error that looks like `Role: arn:aws:iam::... is Invalid or cannot be assumed`
+
+![image](https://github.com/aws/res/assets/67281829/05160f88-655a-4679-b63a-a5d92a0da09d)
+
+This means that the role required to delete the stack got deleted first before the stack. To get around this, copy the name of the role. Go to IAM console and create a role with that name using the below parameters
+
+![image](https://github.com/aws/res/assets/67281829/a0212035-1f1d-4dc2-a55d-6929c12b4df4)
+
+Click Next. Make sure you give the role ‘AWSCloudFormationFullAccess’ and ‘AdministratorAccess’ permissions. Your review page should look like this
+
+![image](https://github.com/aws/res/assets/67281829/332ffc7c-251d-4f97-9891-7fa2f769a8a5)
+
+Then go back to the CloudFormation console and delete the stack. You should now be able to delete it since you created the role. Finally, go to IAM console and delete the role you created.
+
 # OpenSearch Database
 
 The OpenSearch database created as a part of the RES environment is accessible via the Admin UI Environment Management / Settings / Analytics page at the Dashboard URL link.
