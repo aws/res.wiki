@@ -380,6 +380,14 @@ If this error is appearing in the cluster-manager Amazon CloudWatch log it may i
 
 # Install
 
+## The CloudFormation stack creation failed with "WaitCondition received failed message. Error: States.TaskFailed".
+
+Look at the CloudWatch log group named `<stack-name>-InstallerTasksCreateTaskDefCreateContainerLogGroup<nonce>-<nonce>` to identify the issue/error message. If you see multiple log groups with same name, check the first one that shows up.
+
+The error message must give a better idea of the issue. 
+
+Note: Make sure that the parameter values entered do not have spaces.
+
 ## The CloudFormation stacks created successfully but the email invitation was not received
 
 If an invitation email was not received after the CloudFormation stacks were successfully created the cause can be narrowed down by checking the following
