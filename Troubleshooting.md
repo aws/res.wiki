@@ -410,6 +410,56 @@ If external existing resources were entered during the RES environment creation,
 
 With either environment creation type, confirming that the infrastructure instances successfully joined the AD domain is critical. An example of a method to do that is to open an SSM Session to the instance and try the following. If no output appears, that indicates an issue with the AD configuration.
 
+## Instances cycling/vdc-controller in 'Failed' state
+
+**[Most probable]** Unable to connect/join AD
+
+**Verification of issue:**
+* SSM into the running instance of the vdc-controller
+* execute: `sudo su -`
+* execute `systemctl status sssd`
+* If the status is inactive/failed or you see errors highlighted in red in the logs below the instance was unable to join the AD.
+
+![image](https://github.com/aws/res/assets/67281829/faacb36c-43c9-4206-801b-965d0c66138e)
+
+**Solution**
+* In the same instance, execute `cat /root/bootstrap/logs/userdata.log`, and investigate the logs
+* **Root cause 1**: Incorrect ldap connection details entered
+    * If you see the following logs printed multiple times, it would mean that the instance was unable to join the AD 
+![image](https://github.com/aws/res/assets/67281829/ae5a0822-d1da-4df7-a66f-24a17b93c796)
+    * **Solution**
+        * Verify the values entered for the following during RES stack creation are correct. (check for spelling mistakes)
+                * directoryservice.ldap_connection_uri
+                * directoryservice.ldap_base
+                * directoryservice.users.ou
+                * directoryservice.groups.ou
+                * directoryservice.sudoers.ou
+                * directoryservice.computers.ou
+                * directoryservice.name
+        * If some value is incorrect it can be updated in the DynamoDB table. DynamoDB -> Table <env-name>.cluster-setting.
+        * Once the values are updated in DynamoDB, delete the current running cluster-manager and vdc-controller instances of the env.
+        * Auto scaling should spin up new instances that will fetch the latest value from DynamoDB
+* **Root cause 2**: Incorrect ServiceAccount username entered
+    * If the logs say `Insufficient permissions to modify computer account`, the ServiceAccount username entered during stack creation might be wrong. Should be "ServiceAccount" for an env using resources created by the external resources stack
+    * **Solution**
+        * Verify and update the value here -> AWS Console -> Secrets Manager -> <env-name>directoryserviceServiceAccountUsername -> Retrieve plain text -> (Edit)
+        * If value was updated, delete the current running cluster-manager and vdc-controller instances of the env.
+        * Auto scaling should spin up new instances that will fetch the latest value from SecretsManager
+* **Root cause 3**: Incorrect ServiceAccount password entered
+    * If the logs say `Invalid credentials`, the ServiceAccount password entered during stack creation might be wrong.
+    * **Solution**
+        * Verify and update the value here -> AWS Console -> Secrets Manager -> <env-name>directoryserviceServiceAccountPassword -> Retrieve plain text
+        * Forgot password or not sure if the password entered is correct, reset the user's password in AD and Secrets Manager,
+        * Reset in AWS Self Managed AD, follow below steps to update the ServiceAccount user's password in an AWS Managed AD
+            * AWS Console -> Directory Service -> Selected the directory servce in use -> Actions -> Reset User Password
+            * Username -> ServiceAccount username
+            * New Password and Confirm password -> enter a new password
+        * Reset in SecretsManager
+            * AWS Console -> Secrets Manager -> <env-name>directoryserviceServiceAccountPassword -> Retrieve plain text -> Edit
+            * Set the newly created password for ServiceAccount user
+        * If value was updated, delete the current running cluster-manager and vdc-controller instances of the env.
+        * Auto scaling should spin up new instances that will fetch the latest value from SecretsManager
+
 # realm list
 corp.res.com
   type: kerberos
