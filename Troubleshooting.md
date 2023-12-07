@@ -338,6 +338,11 @@ If the user is not present in Cognito, follow these steps to debug:
 * Look for "ad-sync" keyword and look for the reason why the user addition failed
 * In case some properties were missing on the user, you need to update the user properties in AD and wait for RES and Identity Center to sync the user before you login. RES syncs the users every hour while Identity Center's SLA is 4 hours.
 
+If you used 'Cognito' as Provider Name while setting up SSO you might face this issue. Follow these steps to fix it:
+* Deleted the Federated identity provider in cognito
+* Updated 'sso.enabled' to False in DDB
+* Re-configured SSO with a different provider name
+
 # Identity Management
 
 ## I added a user in AD and cannot see them in RES
