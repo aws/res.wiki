@@ -620,7 +620,7 @@ If this method resolves the issue and if new launches of Windows desktops produc
 
 ## Desktop launch does not leave the provisioning state
 
-If a desktop launch remains i the provisioning state in the Admin UI, this may be due to several reasons. 
+If a desktop launch remains in the provisioning state in the Admin UI, this may be due to several reasons. 
 
 Methods to determine the cause including examining log files on the desktop instance for errors that might be causing the issue. This document contains a list of log files and Amazon CloudWatch log groups that contain relevant information in the section labelled Useful log and event information sources.
 
@@ -628,8 +628,10 @@ The following are potential causes of this issue.
 
 * AMI id used has been registered as a software-stack but is not supported by RES
 
-The bootstrap provisioning script failed to complete because the AMI does not have the expected configuration or tooling required. The log files on the instance, such as `/root/bootstrap/logs/` on a Linux instance may contain useful information regarding this.
+** The bootstrap provisioning script failed to complete because the AMI does not have the expected configuration or tooling required. The log files on the instance, such as `/root/bootstrap/logs/` on a Linux instance may contain useful information regarding this.
 AMIs ids taken from the AWS Marketplace may not work for RES desktop instances. They require testing to confirm if they are supported.
+* User data scripts are not executed when the Windows virtual desktop instance is launched from a custom AMI
+** By default, user data scripts run one time when an EC2 instance is launched. If you create an AMI from an existing virtual desktop instance, register a software stack with the AMI and try to launch another virtual desktop with this software stack, user data scripts will not run on the new virtual desktop instance. To fix the issue, open a PowerShell command window as Administrator on the **original** virtual desktop instance you used to create AMI, and run the following command: `C:\ProgramData\Amazon\EC2-Windows\Launch\Scripts\InitializeInstance.ps1 –Schedule`. Then create a new AMI from the instance. You can use the new AMI to register software stacks and launch new virtual desktops afterwards. Note that you may also run the same command on the instance that remains in the provisioning state and reboot the instance to fix the virtual desktop session, but you will run into the same issue again when launching another virtual desktop from the misconfigured AMI. 
 
 # Virtual Desktop Component
 
