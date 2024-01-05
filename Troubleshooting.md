@@ -303,6 +303,23 @@ Alternative, you may onboard existing file system which is already joined to you
 
 # SSO / Login
 
+## Common SSO misconfigurations
+
+Compare your SSO configurations to the examples below.
+
+1. Cognito → UserPool → (Your user pool) → Sign in experience → Click on your identity provider under Federated identity provider sign-in section
+![image](https://github.com/aws/res/assets/85322972/9dc53bf4-e3dd-458f-b23f-1e47b1ed7488)
+    * Verify the SAML attribute is set to email, and metadata document is correctly set as per the guide above
+    * Guide for setting these attributes [Setting up SSO → Setting up SSO within the RES environment](https://docs.aws.amazon.com/res/latest/ug/manage-users.html#sso)
+
+2. AWS Identity Center → Applications → (Your application) under Customer Managed tab → Actions → Edit Configuration → Application Properties and Application Metadata
+![image](https://github.com/aws/res/assets/85322972/2940598c-f7e5-44cf-8cdc-2f44f50b8b0f)
+    * Verify that the Application start URL, Application ACS URL and Application SAML audience is correctly set as per the guide above
+    * Guide for setting these attributes [Setting up SSO → Setting up the application in Identity Center](https://docs.aws.amazon.com/res/latest/ug/manage-users.html#sso)
+3. AWS Identity Center → Applications → (Your application) under Customer Managed tab → Actions → Edit attribute mapping
+![image](https://github.com/aws/res/assets/85322972/302f284a-7f91-4cdc-ad27-a7078bf7e282)
+    * Guide for setting these attributes [Setting up SSO → Configuring attribute mappings for the application](https://docs.aws.amazon.com/res/latest/ug/manage-users.html#sso)
+
 ## When I login to the environment, I am immediately returned to the SSO login page
 
 This situation indicates a misconfiguration of your SSO integration. To determine the issue, check the logs for the controller instance. Do this by:
