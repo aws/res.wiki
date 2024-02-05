@@ -402,6 +402,16 @@ If this error is appearing in the cluster-manager Amazon CloudWatch log it may i
 
 # Install
 
+## The CloudFormation Stack creation failed with "The maximum number of rules per security group has been reached."
+
+The issue could be because of the ClientPrefixList used. A security group has a limit of 60 on the number of rules that can be added ina. security group. The ClientPrefixList used might be internally adding more that 60 rules to the security group. 
+
+**Solution**
+1. Use a less scoped ClientPrefixList
+2. Requst a Quota increase [AWS Console > Service Quotas > AWS services > Amazon VPC > Inbound or outbound rules per security group]
+
+Redeploy the RES stack with updated changes.
+
 ## The CloudFormation stack creation failed with "WaitCondition received failed message. Error: States.TaskFailed".
 
 Look at the CloudWatch log group named `<stack-name>-InstallerTasksCreateTaskDefCreateContainerLogGroup<nonce>-<nonce>` to identify the issue/error message. If you see multiple log groups with same name, check the first one that shows up.
