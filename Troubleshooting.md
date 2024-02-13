@@ -670,7 +670,7 @@ The files should be automatically recreated and a subsequent connection attempt 
 
 If this method resolves the issue and if new launches of Windows desktops produce the same error, use the Create Software Stack function to create a new Windows software stack of the fixed instance with the regenerated certificate files. That may produce a Windows software stack that can be used for successful launches and connections.
 
-## Desktop launch does not leave the provisioning state
+## VDIs stuck in `Provisioning` state
 
 If a desktop launch remains in the provisioning state in the Admin UI, this may be due to several reasons. 
 
@@ -682,6 +682,24 @@ The following are potential causes of this issue.
     * The bootstrap provisioning script failed to complete because the AMI does not have the expected configuration or tooling required. The log files on the instance, such as `/root/bootstrap/logs/` on a Linux instance may contain useful information regarding this. AMIs ids taken from the AWS Marketplace may not work for RES desktop instances. They require testing to confirm if they are supported.
 * User data scripts are not executed when the Windows virtual desktop instance is launched from a custom AMI
     * By default, user data scripts run one time when an EC2 instance is launched. If you create an AMI from an existing virtual desktop instance, register a software stack with the AMI and try to launch another virtual desktop with this software stack, user data scripts will not run on the new virtual desktop instance. To fix the issue, open a PowerShell command window as Administrator on the **original** virtual desktop instance you used to create AMI, and run the following command: `C:\ProgramData\Amazon\EC2-Windows\Launch\Scripts\InitializeInstance.ps1 –Schedule`. Then create a new AMI from the instance. You can use the new AMI to register software stacks and launch new virtual desktops afterwards. Note that you may also run the same command on the instance that remains in the provisioning state and reboot the instance to fix the virtual desktop session, but you will run into the same issue again when launching another virtual desktop from the misconfigured AMI. 
+
+## VDIs get into `Error` state after launching
+
+### Possible issue 1: The home filesytem has directory for the user with different POSIX permissions. 
+
+If the following scenarios are true, this could be the issue you are facing,
+1. RES Version deployed in 2024.01 or higher
+2. The attribute for `EnableLdapIDMapping` during deployment of the RES stack was set to `True`
+3. The home filesystem specified during RES stack deployment was used in version prior to RES 2024.01 or was used in a previous environmnet with `EnableLdapIDMapping` set to `False`
+
+**Resolution steps**: Delete the user directories in the filesystem.
+1. SSM to the cluster-manager host
+2. `cd /home`
+3. `ls` - should list directories with directory names that match usernames, such as `admin1` , `admin2` .. etc.
+4. Delete the directories, `sudo rm -r 'dir_name'`. **Do not delete the ssm-user and ec2-user directories**
+5. If the users are already synced to the new env, delete the user's from the user's DDB table (**expect clusteradmin**)
+6. Initiate AD sync - execute `sudo /opt/idea/python/3.9.16/bin/resctl ldap sync-from-ad` in cluster-manager EC2.
+7. Reboot the VDI instance in `Error` state from the RES webpage. Validate that the VDI is gets into `Ready` state in around 20 mins.
 
 # Virtual Desktop Component
 
