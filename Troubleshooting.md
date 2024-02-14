@@ -407,6 +407,7 @@ If this error is appearing in the cluster-manager Amazon CloudWatch log it may i
 This issue is because AWS Lambda has deprecated the Node.js 14 runtime and start blocking function creation since Feb 8, 2024. Check the [AWS Lambda document](https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html) for more details.
 
 **Solution**
+
 Update runtime of the `AWSCDKCfnUtilsProviderCustomResourceProviderHandler*` Lambda inside the RES CloudFormation template to `nodejs16.x` and try to redeploy it.
 
 ## The CloudFormation Stack creation failed with "The maximum number of rules per security group has been reached."
