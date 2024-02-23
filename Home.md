@@ -1,3 +1,9 @@
-Welcome to the Research and Engineering Studio on AWS wiki!
+# Welcome to the Research and Engineering Studio on AWS wiki!
+
+## Documentation
 
 [Troubleshooting Guide](https://github.com/aws/res/wiki/Troubleshooting)
+
+## Known Issues 2024.x
+
+[(2024.01.01 and earlier) Windows NVIDIA instances in ap-southeast-2(Sydney) fail to launch](https://github.com/aws/res/wiki/(2024.01.01-and-earlier)-Windows-NVIDIA-instances-in-ap%E2%80%90southeast%E2%80%902(Sydney)-fail-to-launch)
