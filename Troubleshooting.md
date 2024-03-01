@@ -420,36 +420,6 @@ The issue could be because of the ClientPrefixList used. A security group has a 
 
 Redeploy the RES stack with updated changes.
 
-## The CloudFormation stack creation failed with "WaitCondition received failed message. Error: States.TaskFailed".
-
-Look at the CloudWatch log group named `<stack-name>-InstallerTasksCreateTaskDefCreateContainerLogGroup<nonce>-<nonce>` to identify the issue/error message. If you see multiple log groups with same name, check the first one that shows up.
-
-The error message must give a better idea of the issue. 
-
-Note: Make sure that the parameter values entered do not have spaces.
-
-## The CloudFormation stacks created successfully but the email invitation was not received
-
-If an invitation email was not received after the CloudFormation stacks were successfully created the cause can be narrowed down by checking the following
-
-**Confirm the email address parameter was entered correctly**
-
-If the email address is incorrect or the email account cannot be accessed, the RES environment should be deleted and recreated.
-
-**Check the Amazon EC2 console for evidence of cycling instances**
-
-If there are Amazon EC2 instances that have the < envname > name prefix are appearing as terminated and being replaced with new instances, there may be an issue with the network or AD configuration.
-
-**When using Demo Environment Stack (If you are deploying a demo environment and do not have these external resources available, you can use AWS High Performance Compute recipes to generate resources for a demo environment.)**
-If the Demo Environment Stack was used, confirm that the VPC, private, and public subnets, and other parameters selected during the RES installation were created by the BI stack. If other existing resources were used, there may be a issue with the RES resources not being able to communicate with each other, the AD, or other AWS services.
-
-If any of the selections were incorrect, it may be necessary to delete the RES stack and recreate it.
-
-**When using existing resources**
-If external existing resources were entered during the RES environment creation, confirm that the networking and AD match the expected configurations.
-
-With either environment creation type, confirming that the infrastructure instances successfully joined the AD domain is critical. An example of a method to do that is to open an SSM Session to the instance and try the following. If no output appears, that indicates an issue with the AD configuration.
-
 # realm list
 corp.res.com
   type: kerberos
@@ -465,18 +435,6 @@ corp.res.com
   required-package: samba-common-tools
   login-formats: %U
   login-policy: allow-realm-logins
-
-## The `<env-name>-vdc` CloudFormation stack failed to delete due to a vdcdcvhostsecuritygroup error
-
-If an environment deletion fails due a dependent object error such as a the vdcdcvhostsecuritygroup, this may be due to an Amazon EC2 instance having been launched using the AWS console into a RES created subnet or using a RES created security group.
-
-The resolution is to check all Amazon EC2 instances to determine if any where launched in this manner, terminate any found, and resume the environment deletion.
-
-## When trying to create an environment, this error appeared for the CIDR block provided as a parameter
-
-`Received response status [FAILED] from custom resource. Message returned: failed to update cluster prefix list: An error occurred (InvalidParameterValue) when calling the ModifyManagedPrefixList operation: The specified CIDR (52.94.133.132/24) is not valid. For example, specify a CIDR in the following form: 10.0.0.0/16.`
-
-The expected format should be x.x.x.0/24 or x.x.x.0/32
 
 ## Certificate expiration date
 
@@ -510,27 +468,6 @@ aws secretsmanager update-secret --secret-id <external_resources_stack_secret_ar
 ```
 3. Terminate the `vdc-gateway` EC2 instance. The autoscaling group will initiate creation of a `vdc-gateway` instance. Once it is up, you should be able to resume operations on RES.
 4. **CLEAN UP**: Delete the newly deployed certs CFN stack. 
-
-## CloudFormation stack creation failure during environment creation
-
-Environment creation involves a number of resources being created through a series of operations.
-It is possible that, for the region selected, a capacity issue may occur that might cause a CloudFormation stack creation to fail.
-
-If that occurs, potential resolutions can be to delete the environment and retry the create. The issue may be transient and attempting again might successfully create. An alternative is to create the environment in a different region.
-
-## Demo Environment Stack stack creation fails with AdDomainAdminNode CREATE_FAILED
-
-If the Demo Environment Stack stack creation fails with an error similar to the following, it may be due to Amazon EC2 patching occurring unexpectedly during the provisioning that occurs after instance launch.
-
-`AdDomainAdminNode CREATE_FAILED  Failed to receive 1 resource signal(s) within the specified duration`
-
-Methods to determine the cause of the failure include the following
-
-* check the SSM State Manager to see if patching is configured and if it is set for "all instances"
-* check the SSM RunCommand/Automation execution history to see if an execution of a potentially patching related SSM document coincides with an instance launch
-* determine from local instance logging if the instance rebooted during provisioning, the instance log files to check are noted in the section Log files on the environment Amazon EC2 instances
-
-If patching is determined to be the cause, the remediation is to delay patching for the RES instances for at least 15-minutes after launch.
 
 # Snapshots
 
