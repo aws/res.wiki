@@ -314,6 +314,12 @@ On the RES Snapshots page, if a snapshot has a status of Failed, the cause can b
   `when calling the UpdateContinuousBackups operation: `
   `Table not found: res-demo.accounts.sequence-config`
 
+## A Snapshot fails to apply with logs indicating that the tables could not be imported.
+
+If a snapshot taken from a previous env fails to apply in a new env, look into the CloudWatch logs for cluster-manager to identify the issue. If the issue mentions that the required tables cloud not be imported, verify that the snapshot is in a valid state.
+1. Download the metadata.json file and verify that the ExportStatus for the various tables is in COMPLETED status. Ensure the various tables have the `ExportManifest` field set. If you do not find the above fields set, the snapshot is in an invalid state and cannot be used with the apply snapshot functionality.
+2. After initiating a snapshot creation, ensure that the Snapshot status turns to COMPLETED in RES. The Snapshot creation process takes upto 5 to 10 minutes. Reload or revisit the Snapshot Management page to ensure the Snapshot was created successfully. This will ensure that the created snapshot is in valid state.
+
 # Infrastructure
 
 ## Load balancer target groups without healthy instances
