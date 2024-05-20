@@ -8,4 +8,4 @@
 
 [(2024.04.02 and earlier) Windows NVIDIA instances in ap-southeast-2(Sydney) fail to launch](https://github.com/aws/res/wiki/(2024.04.02-and-earlier)-Windows-NVIDIA-instances-in-ap%E2%80%90southeast%E2%80%902(Sydney)-fail-to-launch)
 
-[(2024.04 and 2024.04.01) RES delete failure in GovCloud](https://github.com/aws/res/wiki/(2024.04)-RES-delete-failure-in-GovCloud)
+[(2024.04 and 2024.04.01) RES delete failure in GovCloud](https://github.com/aws/res/wiki/(2024.04-and-2024.04.01)-RES-delete-failure-in-GovCloud)
