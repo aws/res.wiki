@@ -541,10 +541,11 @@ Possible issues:
 * If the logs say insuffecient permissions make sure the ServiceAccount username given at time of res stack creation is ServiceAccount. It should be Admin for time being.
     * Can be updated in AWS Console →  Secrets Manager → <env_name>directoryserviceServiceAccountUsername → Retrieve plain text → edit
     * Restart the cluster-manager instance after the above change. AWS Console → EC2 → <env_name>.cluster-manager → Connect → Session Manager → Connect → execute sudo /opt/idea/python/3.9.16/bin/supervisorctl restart all
-* If the username used was correct, and if the log’s say Invalid credentials the password you entered might be wrong.
-    * You can read the password you entered during env creation at AWS Console →  Secrets Manager → <env_name>directoryserviceServiceAccountPassword → Retrieve plain text
-    * If you are not sure about the password, you can verify by trying to connect to the AdDomainWindowsNode-<stack-name>-WindowsManagementHost. AWS Console → EC2 → Instances → AdDomainWindowsNode-<stack-name>-WindowsManagementHost → Connect → RDP Client → Connect using Fleet Manager → enter username as Admin and password as the found in the above step.
-    * If you cannot login, the password you gave during env creation is the wrong password.
+* If the username used was correct, but the logs contain the text `Invalid credentials`, then the password you entered might be **wrong** or have **expired**.
+    * Example log line: `{'msgtype': 97, 'msgid': 1, 'result': 49, 'desc': 'Invalid credentials', 'ctrls': [], 'info': '80090308: LdapErr: DSID-0C090569, comment: AcceptSecurityContext error, data 532, v4563'}`
+    * You can read the password you entered during env creation by accessing the secret that stores the password in [Secrets Manager](https://us-east-1.console.aws.amazon.com/secretsmanager/listsecrets?region=us-east-1). Select the secret (Eg. <env_name>directoryserviceServiceAccountPassword) and click the `Retrieve plain text` button.
+    * If the password in the secret is incorrect, you can update the value in the secret by clicking the `Edit` button. Terminate the current cluster-manager and vdc-controller instances. The new instances will use the updated password and come up in a stable state.
+    * If the password is correct, it could be that the password has expired in the connected Active Directory. You'll have to first reset the password in the Active Directory and then update the secret. You can reset the user's password in the Active Directory from [Directory Service](https://console.aws.amazon.com/directoryservicev2/identity/home) → select the appropriate  Directory ID → Click `Actions` → `Reset user password` → Fill out the form with the username (eg. ServiceAccount) and the new password. If the newly set password is different from the previous password, update the password in the corresponding Secret Manager secret (Eg. <env_name>directoryserviceServiceAccountPassword). Terminate the current cluster-manager and vdc-controller instances. The new instances will come up in a stable state.
 
 ## Project does not appear in the pull down when editing the Software Stack to add it
 
