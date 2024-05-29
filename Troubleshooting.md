@@ -531,18 +531,17 @@ If the eVDI module is failing it’s health check, it will show the following in
 
 ![res-models](https://github.com/aws/res/assets/72112732/852ab6d5-2f44-4f20-8011-2015cd2261f4)
 
-In this case, the general path for debugging is to connect to the instance and then run the following command to see the logs:
-
-`sudo su -`
-`cat /root/bootstrap/logs/userdata.log`
+In this case, the general path for debugging is to look into the **cluster-manager** [Cloudwatch](https://us-east-1.console.aws.amazon.com/cloudwatch/home?region=us-east-1#logsV2:log-groups) (Log group named <env-name>/cluster-manager) logs.
 
 Possible issues:
 
-* If the logs say insuffecient permissions make sure the ServiceAccount username given at time of res stack creation is ServiceAccount. It should be Admin for time being.
-    * Can be updated in AWS Console →  Secrets Manager → <env_name>directoryserviceServiceAccountUsername → Retrieve plain text → edit
-    * Restart the cluster-manager instance after the above change. AWS Console → EC2 → <env_name>.cluster-manager → Connect → Session Manager → Connect → execute sudo /opt/idea/python/3.9.16/bin/supervisorctl restart all
+* If the logs contain the text `Insufficient permissions`, make sure the ServiceAccount username given at time of res stack creation is spelled correctly.
+
+    > Example log line: `Insufficient permissions to modify computer account: CN=IDEA-586BD25043,OU=Computers,OU=RES,OU=CORP,DC=corp,DC=res,DC=com: 000020E7: AtrErr: DSID-03153943, #1: 0: 000020E7: DSID-03153943, problem 1005 (CONSTRAINT_ATT_TYPE), data 0, Att 90008 (userAccountControl):len 4 >> 432 ms - request will be retried in 30 seconds`
+    * You can access the ServiceAccount Username provided during RES deployment from [SecretsManager](https://us-east-1.console.aws.amazon.com/secretsmanager/listsecrets?region=us-east-1). Find the corresponding secret in Secrets manager and click Retrieve Plain text. If the Username is incorrect, update the secret value by clicking the edit button. Terminate the current cluster-manager and vdc-controller instances. The new instances will come up in a stable state.
+    * Note: The username must be ServiceAccount if you are utilizing the resources created by the provided [external resources stack](https://docs.aws.amazon.com/res/latest/ug/demo-environment.html#create-external-resources). If the DisableADJoin parameter was set to False during your deployment of RES, ensure the ServiceAccount user has permissions to create **Computer** objects in the AD.
 * If the username used was correct, but the logs contain the text `Invalid credentials`, then the password you entered might be **wrong** or have **expired**.
-    * Example log line: `{'msgtype': 97, 'msgid': 1, 'result': 49, 'desc': 'Invalid credentials', 'ctrls': [], 'info': '80090308: LdapErr: DSID-0C090569, comment: AcceptSecurityContext error, data 532, v4563'}`
+    > Example log line: `{'msgtype': 97, 'msgid': 1, 'result': 49, 'desc': 'Invalid credentials', 'ctrls': [], 'info': '80090308: LdapErr: DSID-0C090569, comment: AcceptSecurityContext error, data 532, v4563'}`
     * You can read the password you entered during env creation by accessing the secret that stores the password in [Secrets Manager](https://us-east-1.console.aws.amazon.com/secretsmanager/listsecrets?region=us-east-1). Select the secret (Eg. <env_name>directoryserviceServiceAccountPassword) and click the `Retrieve plain text` button.
     * If the password in the secret is incorrect, you can update the value in the secret by clicking the `Edit` button. Terminate the current cluster-manager and vdc-controller instances. The new instances will use the updated password and come up in a stable state.
     * If the password is correct, it could be that the password has expired in the connected Active Directory. You'll have to first reset the password in the Active Directory and then update the secret. You can reset the user's password in the Active Directory from [Directory Service](https://console.aws.amazon.com/directoryservicev2/identity/home) → select the appropriate  Directory ID → Click `Actions` → `Reset user password` → Fill out the form with the username (eg. ServiceAccount) and the new password. If the newly set password is different from the previous password, update the password in the corresponding Secret Manager secret (Eg. <env_name>directoryserviceServiceAccountPassword). Terminate the current cluster-manager and vdc-controller instances. The new instances will come up in a stable state.
