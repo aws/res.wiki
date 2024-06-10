@@ -11,3 +11,9 @@
 [(2024.04.02 and earlier) Windows NVIDIA instances in ap-southeast-2(Sydney) fail to launch](https://github.com/aws/res/wiki/(2024.04.02-and-earlier)-Windows-NVIDIA-instances-in-ap%E2%80%90southeast%E2%80%902(Sydney)-fail-to-launch)
 
 [(2024.04 and 2024.04.01) RES delete failure in GovCloud](https://github.com/aws/res/wiki/(2024.04-and-2024.04.01)-RES-delete-failure-in-GovCloud)
+
+[(2024.04 ‐ 2024.04.02) Linux virtual desktop may be stuck in the "RESUMING" status on reboot](https://github.com/aws/res/wiki/(2024.04-%E2%80%90--2024.04.02)-Linux-virtual-desktop-may-be-stuck-in-the-%22RESUMING%22-status-on-reboot)
+
+[(2024.04.02 and earlier) Fails to sync AD users whose SAMAccountName attribute includes capital letters or special characters](https://github.com/aws/res/wiki/(2024.04.02-and-earlier)-Fails-to-sync-AD-users-whose-SAMAccountName-attribute-includes-capital-letters-or-special-characters)
+
+[(2024.04.02 and earlier) Private key for accessing the bastion host is invalid](https://github.com/aws/res/wiki/(2024.04.02-and-earlier)-Private-key-for-accessing-the-bastion-host-is-invalid)
