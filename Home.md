@@ -19,3 +19,5 @@
 [(2024.04.02 and earlier) Fails to sync AD users whose SAMAccountName attribute includes capital letters or special characters](https://github.com/aws/res/wiki/(2024.04.02-and-earlier)-Fails-to-sync-AD-users-whose-SAMAccountName-attribute-includes-capital-letters-or-special-characters)
 
 [(2024.04.02 and earlier) Private key for accessing the bastion host is invalid](https://github.com/aws/res/wiki/(2024.04.02-and-earlier)-Private-key-for-accessing-the-bastion-host-is-invalid)
+
+[(2024.06 and earlier) Group members not synced to RES during AD sync](https://github.com/aws/res/wiki/(2024.06-and-earlier)-Group-members-not-synced-to-RES-during-AD-sync)
