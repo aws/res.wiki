@@ -21,3 +21,5 @@
 [(2024.04.02 and earlier) Private key for accessing the bastion host is invalid](https://github.com/aws/res/wiki/(2024.04.02-and-earlier)-Private-key-for-accessing-the-bastion-host-is-invalid)
 
 [(2024.06 and earlier) Group members not synced to RES during AD sync](https://github.com/aws/res/wiki/(2024.06-and-earlier)-Group-members-not-synced-to-RES-during-AD-sync)
+
+[(2024.06 and earlier) CVE‐2024‐6387, RegreSSHion, Security Vulnerability in RHEL9 and Ubuntu VDIs](https://github.com/aws/res/wiki/(2024.06-and-earlier)-CVE%E2%80%902024%E2%80%906387,-RegreSSHion,-Security-Vulnerability-in-RHEL9-and-Ubuntu-VDIs)
