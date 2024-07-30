@@ -558,3 +558,106 @@ Click Next. Make sure you give the role ‘AWSCloudFormationFullAccess’ and �
 
 Then go back to the CloudFormation console and delete the stack. You should now be able to delete it since you created the role. Finally, go to IAM console and delete the role you created.
 
+## Collecting Logs
+
+### Logging into EC2 instance from EC2 console
+
+- Follow [these instructions](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/connect-with-systems-manager-session-manager.html) to login to your Linux EC2 instance
+- Followthese instructions to login to your Windows EC2 instance.
+
+
+### Collecting Infrastructure host logs
+
+1. Cluster-manager: Get logs for cluster manager from the following places and attach it to the ticket. 
+    1. All the logs from CloudWatch log group `<env-name>/cluster-manager`
+    2. All the logs under `/root/bootstrap/logs` directory on the `<env-name>-cluster-manager` EC2 instance. Follow [Logging into EC2 instance from EC2 console](https://github.com/aws/res/wiki/Troubleshooting#logging-into-ec2-instance-from-ec2-console) to login to you instance.
+2. Vdc-controller: Get logs for vdc-controller from the following places and attach it to the ticket.
+    1. All the logs from  CloudWatch log group `<env-name>/vdc-controller`
+    2. All the logs under `/root/bootstrap/logs` directory on the `<env-name>-vdc-controller`  EC2 instance. Follow [Logging into EC2 instance from EC2 console](https://github.com/aws/res/wiki/Troubleshooting#logging-into-ec2-instance-from-ec2-console) to login to you instance.
+
+One of the ways to get the logs easily to follow the instructions in [Downloading logs from Linux EC2 instances](https://github.com/aws/res/wiki/Troubleshooting#downloading-logs-from-linux-ec2-instances) section.
+The module name would be the instance name.
+
+### Collecting VDI logs
+
+#### Identify corresponding EC2 instance
+
+If a user launched a VDI with session name `VDI1` , the corresponding name of the instance on EC2 console would be `<env-name>-VDI1-<user name>`.
+
+#### Collect Linux VDI logs
+
+Log in to the corresponding EC2 instance from EC2 console following the instruction in [Logging into EC2 instance from EC2 console](https://github.com/aws/res/wiki/Troubleshooting#logging-into-ec2-instance-from-ec2-console) section. Get all the logs under `/root/bootstrap/logs` and `/var/log/dcv/` directory on the VDI EC2 instance. 
+
+One of the ways to get the logs would be to upload it to s3 and then download it from there. For that you can follow these steps to get all the logs 1 directory and then upload it:
+
+1. Follow these steps to copy dcv logs under `/root/bootstrap/logs` directory
+```
+sudo su - 
+cd /root/bootstrap
+mkdir -p logs/dcv_logs
+cp -r /var/log/dcv/* logs/dcv_logs/
+```
+
+2. Now, follow the steps listed in [Downloading VDI Logs]() to download the the logs
+
+#### Collect Windows VDI logs
+
+Log in to the corresponding EC2 instance from EC2 console following the instruction in [Logging into EC2 instance from EC2 console](https://github.com/aws/res/wiki/Troubleshooting#logging-into-ec2-instance-from-ec2-console) section. Get all the logs under `$env:SystemDrive\Users\Administrator\RES\Bootstrap\Log\` directory on the VDI EC2 instance. 
+
+One of the ways to get the logs would be to upload it to s3 and then download it from there. For that you can follow these . Follow the steps listed in [Downloading VDI Logs](https://github.com/aws/res/wiki/Troubleshooting#downloading-vdi-logs) to download the the logs
+
+### Downloading VDI Logs
+
+1. Update the VDI EC2 instance IAM role to allow S3 access
+2. Go to EC2 console → Select your VDI instance → Click on the IAM role it is using → In the `Permission Policies` section from the `Add permissions` dropdown menu select `Attach Policies`  → Select `AmazonS3FullAccess` policy and then click on `Add permissions` to attach that policy. 
+3. After that, you can follow the steps listed below based on your VDI type to download the logs. The module name would be the instance name.
+    1. [Downloading logs from Linux EC2 instances](https://github.com/aws/res/wiki/Troubleshooting#downloading-logs-from-linux-ec2-instances) for Linux
+    2. [Downloading logs from Windows EC2 instances](https://github.com/aws/res/wiki/Troubleshooting#downloading-logs-from-windows-ec2-instances) for Windows 
+4. Lastly edit the role back to remove the `AmazonS3FullAccess` policy
+
+**Note:** All VDIs use the same IAM role which is `<env-name>-vdc-host-role-<region>`
+
+### Downloading logs from Linux EC2 instances
+
+Login to the EC2 instance from which you want to download logs and run through the following commands to upload all the logs to s3 bucket:
+```
+sudo su -
+ENV_NAME=<environment_name>
+REGION=<region>
+ACCOUNT=<aws_account_number>
+MODULE=<module_name>
+
+cd /root/bootstrap
+tar -czvf ${MODULE}_logs.tar.gz logs/ --overwrite
+aws s3 cp ${MODULE}_logs.tar.gz s3://${ENV_NAME}-cluster-${REGION}-${ACCOUNT}/${MODULE}_logs.tar.gz
+```
+
+After doing this, go to S3, select the bucket with name `<environment_name>-cluster-<region>-<aws_account_number>` and download the previously uploaded `<module_name>_logs.tar.gz` file 
+
+### Downloading logs from Windows EC2 instances
+
+Login to the EC2 instance from which you want to download logs and run through the following commands to upload all the logs to s3 bucket:
+```
+$ENV_NAME="<environment_name>"
+$REGION="<region>"
+$ACCOUNT="<aws_account_number>"
+$MODULE="<module_name>"
+
+$logDirPath = Join-Path -Path $env:SystemDrive -ChildPath "Users\Administrator\RES\Bootstrap\Log"
+$zipFilePath = Join-Path -Path $env:TEMP -ChildPath "logs.zip"
+Remove-Item $zipFilePath
+Compress-Archive -Path $logDirPath -DestinationPath $zipFilePath
+$bucketName = "${ENV_NAME}-cluster-${REGION}-${ACCOUNT}"
+$keyName = "${MODULE}_logs.zip"
+Write-S3Object -BucketName $bucketName -Key $keyName -File $zipFilePath
+```
+
+After doing this, go to S3, select the bucket with name `<environment_name>-cluster-<region>-<aws_account_number>` and download the previously uploaded `<module_name>_logs.zip` file 
+
+
+### Collecting ECS logs  for WaitCondition error
+
+1. Go to the deployed stack → Resources Tab →  expand Deploy → ResearchAndEngineeringStudio → Installer → Tasks → *CreateTaskDef → CreateContainer → LogGroup, and click on the log group to open Cloudwatch logs. 
+2. Grab the latest log from this log group
+
+
