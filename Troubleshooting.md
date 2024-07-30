@@ -563,7 +563,7 @@ Then go back to the CloudFormation console and delete the stack. You should now 
 ### Logging into EC2 instance from EC2 console
 
 - Follow [these instructions](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/connect-with-systems-manager-session-manager.html) to login to your Linux EC2 instance
-- Followthese instructions to login to your Windows EC2 instance.
+- Follow [these instructions](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/connecting_to_windows_instance.html) to login to your Windows EC2 instance. Then open Windows PowerShell for running any commands.
 
 
 ### Collecting Infrastructure host logs
