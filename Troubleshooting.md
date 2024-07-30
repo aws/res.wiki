@@ -51,7 +51,6 @@ Those groups will be named as follows:
 
 * /aws/lambda/< envname >-/ - lambda related
 * /< envname >/
-    * analytics/ - OpenSearch database related
     * cluster-manager/ - main infrastructure host
     * vdc/ - virtual desktop related
         * dcv-broker/ - desktop related
@@ -111,7 +110,6 @@ RES stacks
 * < envname >-metrics
 * < envname >-directoryservice
 * < envname >-identity-provider
-* < envname >-analytics
 * < envname >-shared-storage
 * < envname >-cluster-manager
 * < envname >-vdc
@@ -518,14 +516,13 @@ Check the dcv-connection-gateway Amazon CloudWatch log for something similar to 
 
 If you are using an AD domain controller for your DHCP Options for your own VPC, you need to
 
-1. Add AmazonProvidedDNS to the two domain controller IPs - if you don't , you will not be able to communicate with OpenSearch.
+1. Add AmazonProvidedDNS to the two domain controller IPs
 2. Set the domain name to ec2.internal
 
 A example is listed below. Without this configuration, the Windows desktop will give you **Transport error **, because RES/DCV looks for ip-10-0-x-xx.ec2.internal hostname.
 
 ![res-DHCP](https://github.com/aws/res/assets/72112732/8908957f-0aee-4de3-9155-9d1dee844657)
 
-A key aspect to be aware of is in RES, the OpenSearch database is necessary for the operation of the system. The “OpenSearch Configuration” section of the Administrator Guide contains more information about the OpenSearch database, what is stored in it, how to access and how to examine what it contains.
 
 Firefox error MOZILLA_PKIX_ERROR_REQUIRED_TLS_FEATURE_MISSING
 
@@ -561,33 +558,3 @@ Click Next. Make sure you give the role ‘AWSCloudFormationFullAccess’ and �
 
 Then go back to the CloudFormation console and delete the stack. You should now be able to delete it since you created the role. Finally, go to IAM console and delete the role you created.
 
-# OpenSearch Database
-
-The OpenSearch database created as a part of the RES environment is accessible via the Admin UI Environment Management / Settings / Analytics page at the Dashboard URL link.
-
-Generally, direct access to OpenSearch will not be necessary in a RES environment.
-
-Should it be necessary, the OpenSearch database can be accessed and records viewed or modified using the OpenSearch Dev Tools console. This is assuming that the Administrator Guide OpenSearch Configuration section to configure the indices has been completed.
-
-## Getting a record in OpenSearch
-
-When using the Dev Tools console, an example of getting a specific record follows.
-
-`GET <envname>_vdc_software_stacks-40/_doc/ss-base-amazonlinux2-arm64-base`
-
-## Modifying a record in OpenSearch
-
-An example of a record update follows.
-
-`POST /<envname>_vdc_user_sessions-40/_update/c7c18071-b5a4-49dc-9bf8-562906eeedaa`
-`{`
-  `"doc": {`
-    `"attribute" : "value"`
-  `}`
-`}`
-
-## Deleting a record in OpenSearch
-
-An example of a delete record follows.
-
-`DELETE /<envname>_vdc_user_sessions-40/_doc/1ff3cd98-d2c1-40fb-b4b1-50159acc32d8`
