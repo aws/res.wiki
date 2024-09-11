@@ -6,6 +6,8 @@
 
 ## Known Issues 2024.x
 
+[(2024.08) Virtual desktops fail to mount read write S3 bucket with root bucket ARN and custom prefixing](https://github.com/aws/res/wiki/(2024.08)-Virtual-desktops-fail-to-mount-read-write-S3-bucket-with-root-bucket-ARN-and-custom-prefixing)
+
 [(2024.06) Apply snapshot fails when AD group name contains spaces](https://github.com/aws/res/wiki/(2024.06)-Apply-snapshot-fails-when-AD-group-name-contains-spaces)
 
 [(2024.04-2024.04.02) Provided IAM Permission Boundary not attached to the VDI instances’ role](https://github.com/aws/res/wiki/(2024.04%E2%80%902024.04.02)-Provided-IAM-Permission-Boundary-not-attached-to-the-VDI-instances%E2%80%99-role)
