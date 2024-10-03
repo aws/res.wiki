@@ -6,7 +6,7 @@
 
 ## Known Issues 2024.x
 
-[(2024.08) Preparing Amazon Machine Image (AMI) Failure](https://github.com/aws/res/issues/66)
+[(2024.08) Preparing Infrastructure AMI Failure](https://github.com/aws/res/issues/66)
 
 [(2024.08) Virtual desktops fail to mount read write S3 bucket with root bucket ARN and custom prefixing](https://github.com/aws/res/wiki/(2024.08)-Virtual-desktops-fail-to-mount-read-write-S3-bucket-with-root-bucket-ARN-and-custom-prefixing)
 
