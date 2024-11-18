@@ -27,3 +27,5 @@
 [(2024.06 and earlier) Group members not synced to RES during AD sync](https://github.com/aws/res/wiki/(2024.06-and-earlier)-Group-members-not-synced-to-RES-during-AD-sync)
 
 [(2024.06 and earlier) CVE‐2024‐6387, RegreSSHion, Security Vulnerability in RHEL9 and Ubuntu VDIs](https://github.com/aws/res/wiki/(2024.06-and-earlier)-CVE%E2%80%902024%E2%80%906387,-RegreSSHion,-Security-Vulnerability-in-RHEL9-and-Ubuntu-VDIs)
+
+[(2024.10) VDI auto stop broken for RES environments deployed in isolated VPCs](https://github.com/aws/res/wiki/(2024.10)-VDI-auto-stop-broken-for-RES-environments-deployed-in-isolated-VPCs)
