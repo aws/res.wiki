@@ -31,3 +31,5 @@
 [(2024.10) VDI auto stop broken for RES environments deployed in isolated VPCs](https://github.com/aws/res/wiki/(2024.10)-VDI-auto-stop-broken-for-RES-environments-deployed-in-isolated-VPCs)
 
 [(2024.10 and earlier) Failure to launch VDI for Graphic enhanced instance types](https://github.com/aws/res/wiki/(2024.10-and-earlier)--Failure-to-launch-VDI-for-Graphic-enhanced-instance-types)
+
+[(2024.12 and 2024.12.01) Regex failure when registering a new Cognito user](https://github.com/aws/res/wiki/(2024.12-and-2024.12.01)--Regex-failure-when-registering-a-new-Cognito-user)
