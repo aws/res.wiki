@@ -33,3 +33,5 @@
 [(2024.10 and earlier) Failure to launch VDI for Graphic enhanced instance types](https://github.com/aws/res/wiki/(2024.10-and-earlier)--Failure-to-launch-VDI-for-Graphic-enhanced-instance-types)
 
 [(2024.12 and 2024.12.01) Regex failure when registering a new Cognito user](https://github.com/aws/res/wiki/%5B2024.12-and-2024.12.01%5D--Regex-failure-when-registering-a-new-Cognito-user)
+
+[(2024.12.01 and earlier) Invalid bad cert error when connecting to VDI using a custom domain](https://github.com/aws/res/wiki/(2024.12.01-and-earlier)-Invalid---bad-cert-error-when-connecting-to-VDI-using-a-custom-domain)
