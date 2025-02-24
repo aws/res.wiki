@@ -35,3 +35,5 @@
 [(2024.12 and 2024.12.01) Regex failure when registering a new Cognito user](https://github.com/aws/res/wiki/%5B2024.12-and-2024.12.01%5D--Regex-failure-when-registering-a-new-Cognito-user)
 
 [(2024.12.01 and earlier) Invalid bad cert error when connecting to VDI using a custom domain](https://github.com/aws/res/wiki/(2024.12.01-and-earlier)-Invalid---bad-cert-error-when-connecting-to-VDI-using-a-custom-domain)
+
+[(2024.12 and 2024.12.01) Active Directory users cannot SSH to Bastion Host](https://github.com/aws/res/wiki/(2024.12-and-2024.12.01)-Active-Directory-users-cannot-SSH-to-Bastion-Host)
