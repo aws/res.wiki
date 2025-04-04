@@ -39,3 +39,5 @@
 [(2024.12 and 2024.12.01) Active Directory users cannot SSH to Bastion Host](https://github.com/aws/res/wiki/(2024.12-and-2024.12.01)-Active-Directory-users-cannot-SSH-to-Bastion-Host)
 
 [(2024.12.01 and earlier) NVIDIA GPU driver and corresponding DCV packages are not installed on G6 Gr6 VDI](https://github.com/aws/res/wiki/(2024.12.01-and-earlier)-NVIDIA-GPU-driver-and-corresponding-DCV-packages-are-not-installed-on-G6---Gr6-VDI)
+
+[(2025.03) Enabling hibernation for RedHat 8 and RedHat 9 VDIs](https://github.com/aws/res/wiki/(2025.03)-Enabling-hibernation-for-RedHat-8-and-RedHat-9-VDIs)
