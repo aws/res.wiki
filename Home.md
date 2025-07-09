@@ -49,3 +49,6 @@
 
 
 [(2025.03) EFS File System Onboard/Snapshot Rate Exceeded Issue](https://github.com/aws/res/wiki/%5B2025.03-and-earlier%5D-EFS-File-System-Onboard-Snapshot-Rate-Exceeded-Issue)
+
+
+[(2025.06) Project policies not propagating to VDIs](https://github.com/aws/res/wiki/(2025.06)-Project-policies-not-propagating-to-VDIs)
