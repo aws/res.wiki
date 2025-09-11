@@ -53,4 +53,4 @@
 
 [(2025.06) Project policies not propagating to VDIs](https://github.com/aws/res/wiki/(2025.06)-Project-policies-not-propagating-to-VDIs)
 
-[(2025.06) Failure to assume S3 mount roles](https://github.com/aws/res/wiki/%5B2025.06.01%5D-Failure-to-assume-S3-mount-roles)
+[(2025.06.01) Failure to assume S3 mount roles](https://github.com/aws/res/wiki/%5B2025.06.01%5D-Failure-to-assume-S3-mount-roles)
