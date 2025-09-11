@@ -52,3 +52,5 @@
 
 
 [(2025.06) Project policies not propagating to VDIs](https://github.com/aws/res/wiki/(2025.06)-Project-policies-not-propagating-to-VDIs)
+
+[(2025.06) Failure to assume S3 mount roles](https://github.com/aws/res/wiki/(2025.03)-Enabling-hibernation-for-RedHat-8-and-RedHat-9-VDIs)
