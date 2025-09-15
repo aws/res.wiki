@@ -53,4 +53,8 @@
 
 [(2025.06) Project policies not propagating to VDIs](https://github.com/aws/res/wiki/(2025.06)-Project-policies-not-propagating-to-VDIs)
 
+
+[(2025.06 and 2025.06.01) Role name conflict error when deploying multiple environments under the same account](https://github.com/aws/res/issues/119)
+
+
 [(2025.06.01) Failure to assume S3 mount roles](https://github.com/aws/res/wiki/%5B2025.06.01%5D-Failure-to-assume-S3-mount-roles)
