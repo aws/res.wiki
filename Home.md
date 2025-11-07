@@ -56,8 +56,8 @@
 
 [(2025.06 and 2025.06.01) Role name conflict error when deploying multiple environments under the same account](https://github.com/aws/res/issues/119)
 
+[(2025.06 and 2025.06.01) Windows DCV session created before reboot causing DCV session connection failure](https://github.com/aws/res/issues/119)
 
 [(2025.06.01) Failure to assume S3 mount roles](https://github.com/aws/res/wiki/%5B2025.06.01%5D-Failure-to-assume-S3-mount-roles)
-
 
 [(2025.06.01 and earlier) "My Virtual Desktop" page allows users to preview all the Virtual Desktops whose owner name contains the user's username](https://github.com/aws/res/wiki/(2025.06.01-and-earlier)-%22My-Virtual-Desktop%22-page-allows-users-to-preview-all-the-Virtual-Desktops-whose-owner-name-contains-the-user's-username)
