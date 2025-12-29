@@ -62,6 +62,8 @@
 
 [(2025.06.01 and earlier) "My Virtual Desktop" page allows users to preview all the Virtual Desktops whose owner name contains the user's username](https://github.com/aws/res/wiki/(2025.06.01-and-earlier)-%22My-Virtual-Desktop%22-page-allows-users-to-preview-all-the-Virtual-Desktops-whose-owner-name-contains-the-user's-username)
 
+[(2025.06.01 and earlier) Missing Python application logs](https://github.com/aws/res/wiki/(2025.06.01-and-earlier)-Missing-Python-application-logs)
+
 [(2025.09) Cost dashboard not retrieving total sessions ](https://github.com/aws/res/wiki/(2025.09)-Cost-dashboard-not-retrieving-total-sessions)
 
 [(2025.09 and earlier) Fail to mount EFS file systems on RHEL, Rocky and Ubuntu VDIs](https://github.com/aws/res/wiki/(2025.09-and-earlier)-Fail-to-mount-EFS-file-systems-on-RHEL,-Rocky-and-Ubuntu-VDIs)
