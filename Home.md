@@ -67,3 +67,5 @@
 [(2025.09) Cost dashboard not retrieving total sessions ](https://github.com/aws/res/wiki/(2025.09)-Cost-dashboard-not-retrieving-total-sessions)
 
 [(2025.09 and earlier) Fail to mount EFS file systems on RHEL, Rocky and Ubuntu VDIs](https://github.com/aws/res/wiki/(2025.09-and-earlier)-Fail-to-mount-EFS-file-systems-on-RHEL,-Rocky-and-Ubuntu-VDIs)
+
+[(2025.12) Failure deploying RES using existing Cognito User Pool](https://github.com/aws/res/wiki/(2025.12)-Failure-deploying-RES-using-existing-Cognito-User-Pool)
