@@ -73,3 +73,5 @@
 [(2025.09 ‐ 2025.12) Sharing virtual desktops form not loading selections](https://github.com/aws/res/wiki/(2025.09-%E2%80%90-2025.12)-Sharing-virtual-desktops-form-not-loading-selections)
 
 [(2025.12) API failures when user email prefix differs from username](https://github.com/aws/res/wiki/(2025.12)-API-failures-when-user-email-prefix-differs-from-username)
+
+[(2025.12 ‐ 2025.12.01) Non‐admin users unable to share VDIs](https://github.com/aws/res/wiki/(2025.12-%E2%80%90-2025.12.01)-Non%E2%80%90admin-users-unable-to-share-VDIs)
