@@ -75,3 +75,9 @@
 [(2025.12) API failures when user email prefix differs from username](https://github.com/aws/res/wiki/(2025.12)-API-failures-when-user-email-prefix-differs-from-username)
 
 [(2025.12 ‐ 2025.12.01) Non‐admin users unable to share VDIs](https://github.com/aws/res/wiki/(2025.12-%E2%80%90-2025.12.01)-Non%E2%80%90admin-users-unable-to-share-VDIs)
+
+[(2025.12.01 and earlier) Privilege Escalation via Instance Profile Injection](https://github.com/aws/res/wiki/%5B2025.12.01-and-earlier%5D-Privilege-Escalation-via-Instance-Profile-Injection)
+
+[(2025.12.01 and earlier) Command injection via FileBrowser API](https://github.com/aws/res/wiki/%5B2025.12.01-and-earlier%5D-Command-injection-via-FileBrowser-API)
+
+[(2025.12.01 and earlier) Preventing Command Injection via Session Name](https://github.com/aws/res/wiki/%5B2025.12.01-and-earlier%5D-Preventing-Command-Injection-via-Session-Name)
