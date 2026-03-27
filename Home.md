@@ -81,3 +81,7 @@
 [(2025.12.01 and earlier) Command injection via FileBrowser API](https://github.com/aws/res/wiki/%5B2025.12.01-and-earlier%5D-Command-injection-via-FileBrowser-API)
 
 [(2025.12.01 and earlier) Preventing Command Injection via Session Name](https://github.com/aws/res/wiki/%5B2025.12.01-and-earlier%5D-Preventing-Command-Injection-via-Session-Name)
+
+## Known Issues 2026.x
+
+[(2025.06 - 2026.03) AL2023 DCV connection not responding to mouse clicks](https://github.com/aws/res/wiki/(2025.06-%E2%80%90-2026.03)-AL2023-DCV-connection-not-responding-to-mouse-clicks)
