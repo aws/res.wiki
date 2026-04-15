@@ -64,9 +64,15 @@
 
 [(2025.06.01 and earlier) Missing Python application logs](https://github.com/aws/res/wiki/(2025.06.01-and-earlier)-Missing-Python-application-logs)
 
+[(2025.06 and 2025.06.01) Role name conflict error when deploying multiple environments under the same account](https://github.com/aws/res/issues/119)
+
+[(2025.06 and 2025.06.01) Windows DCV session created before reboot causing DCV session connection failure](https://github.com/aws/res/issues/124)
+
 [(2025.09) Cost dashboard not retrieving total sessions ](https://github.com/aws/res/wiki/(2025.09)-Cost-dashboard-not-retrieving-total-sessions)
 
 [(2025.09 and earlier) Fail to mount EFS file systems on RHEL, Rocky and Ubuntu VDIs](https://github.com/aws/res/wiki/(2025.09-and-earlier)-Fail-to-mount-EFS-file-systems-on-RHEL,-Rocky-and-Ubuntu-VDIs)
+
+[(2025.09 and earlier) Users can manually type in instance type to launch restricted instance type](https://github.com/aws/res/issues/126)
 
 [(2025.12) Failure deploying RES using existing Cognito User Pool](https://github.com/aws/res/wiki/(2025.12)-Failure-deploying-RES-using-existing-Cognito-User-Pool)
 
@@ -76,11 +82,20 @@
 
 [(2025.12 ‐ 2025.12.01) Non‐admin users unable to share VDIs](https://github.com/aws/res/wiki/(2025.12-%E2%80%90-2025.12.01)-Non%E2%80%90admin-users-unable-to-share-VDIs)
 
+[(2025.12 and 2025.12.01) Fail to enable QUIC support when no custom tags provided](https://github.com/aws/res/issues/144)
+
+[(2025.12.01 and earlier) Software Stacks page may miss available software stacks](https://github.com/aws/res/issues/145)
+
 [(2025.12.01 and earlier) Privilege Escalation via Instance Profile Injection](https://github.com/aws/res/wiki/%5B2025.12.01-and-earlier%5D-Privilege-Escalation-via-Instance-Profile-Injection)
 
 [(2025.12.01 and earlier) Command injection via FileBrowser API](https://github.com/aws/res/wiki/%5B2025.12.01-and-earlier%5D-Command-injection-via-FileBrowser-API)
 
 [(2025.12.01 and earlier) Preventing Command Injection via Session Name](https://github.com/aws/res/wiki/%5B2025.12.01-and-earlier%5D-Preventing-Command-Injection-via-Session-Name)
+
+[(2025.12.01 and earlier) Ubuntu 24.04 VDI bootstrap fails with DNS resolution error during DCV download](https://github.com/aws/res/issues/159)
+
+[(2025.12.01 and earlier) VDI fails to create DCV session when resuming from stopped state](https://github.com/aws/res/issues/158)
+
 
 ## Known Issues 2026.x
 
