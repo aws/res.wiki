@@ -102,3 +102,4 @@
 [(2025.06 - 2026.03) AL2023 DCV connection not responding to mouse clicks](https://github.com/aws/res/wiki/(2025.06-%E2%80%90-2026.03)-AL2023-DCV-connection-not-responding-to-mouse-clicks)
 
 [(2026.03 and earlier) Fail to list project owners and members in the user drop‐down when sharing a Virtual Desktop](https://github.com/aws/res/wiki/(2026.03-and-earlier)-Fail-to-list-project-owners-and-members-in-the-user-drop%E2%80%90down-when-sharing-a-Virtual-Desktop)
+[(2025.12 ‐ 2026.03) Ubuntu VDI login fails due to EFS mount failure](https://github.com/aws/res/wiki/(2025.12-%E2%80%90-2026.03)-Ubuntu-VDI-login-fails-due-to-EFS-mount-failure)
