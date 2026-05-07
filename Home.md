@@ -72,6 +72,8 @@
 
 [(2025.09 and earlier) Fail to mount EFS file systems on RHEL, Rocky and Ubuntu VDIs](https://github.com/aws/res/wiki/(2025.09-and-earlier)-Fail-to-mount-EFS-file-systems-on-RHEL,-Rocky-and-Ubuntu-VDIs)
 
+[(2025.09 and earlier) Fail to mount EFS file systems on RHEL, Rocky and Ubuntu VDIs due to incompatible Rust version](https://github.com/aws/res/wiki/(2025.09-and-earlier)-Fail-to-mount-EFS-file-systems-on-RHEL,-Rocky-and-Ubuntu-VDIs-due-to-incompatible-Rust-version)
+
 [(2025.09 and earlier) Users can manually type in instance type to launch restricted instance type](https://github.com/aws/res/issues/126)
 
 [(2025.12) Failure deploying RES using existing Cognito User Pool](https://github.com/aws/res/wiki/(2025.12)-Failure-deploying-RES-using-existing-Cognito-User-Pool)
