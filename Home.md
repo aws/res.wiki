@@ -68,6 +68,8 @@
 
 [(2025.06 and 2025.06.01) Windows DCV session created before reboot causing DCV session connection failure](https://github.com/aws/res/issues/124)
 
+[(2025.06 and 2025.06.01) Host modules fail to download in GovCloud deployments](https://github.com/aws/res/wiki/(2025.06-and-2025.06.01)-Host-modules-fail-to-download-in-GovCloud-deployments)
+
 [(2025.09) Cost dashboard not retrieving total sessions ](https://github.com/aws/res/wiki/(2025.09)-Cost-dashboard-not-retrieving-total-sessions)
 
 [(2025.09 and earlier) Fail to mount EFS file systems on RHEL, Rocky and Ubuntu VDIs](https://github.com/aws/res/wiki/(2025.09-and-earlier)-Fail-to-mount-EFS-file-systems-on-RHEL,-Rocky-and-Ubuntu-VDIs)
