@@ -113,3 +113,5 @@
 [(2026.03 and earlier) Linux kernel local privilege escalation vulnerability (CVE-2026-31431) affecting infrastructure and VDI hosts](https://github.com/aws/res/wiki/(2026.03-and-earlier)-Linux-kernel-local-privilege-escalation-vulnerability-(CVE%E2%80%902026%E2%80%9031431)-affecting-infrastructure-and-VDI-hosts)
 
 [(2026.03 and earlier) IAM policies not appearing in "add policies" dropdown when account has more than 1000 policies](https://github.com/aws/res/wiki/(2026.03-and-earlier)-IAM-policies-not-appearing-in-%22add-policies%22-dropdown-when-account-has-more-than-1000-policies)
+
+[(2026.03 and earlier) Create Software Stack from Session workflow is broken](https://github.com/aws/res/wiki/(2026.03-and-earlier)-Create-Software-Stack-from-Session-workflow-is-broken)
