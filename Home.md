@@ -108,7 +108,7 @@
 
 [(2026.03 and earlier) Fail to list project owners and members in the user drop‐down when sharing a Virtual Desktop](https://github.com/aws/res/wiki/(2026.03-and-earlier)-Fail-to-list-project-owners-and-members-in-the-user-drop%E2%80%90down-when-sharing-a-Virtual-Desktop)
 
-[(2025.12 ‐ 2026.03) Ubuntu VDI login fails due to EFS mount failure](https://github.com/aws/res/wiki/(2025.12-%E2%80%90-2026.03)-Ubuntu-VDI-login-fails-due-to-EFS-mount-failure)
+[(2025.12 ‐ 2026.03) RHEL and Ubuntu VDI login fails due to EFS mount failure](https://github.com/aws/res/wiki/(2025.12-%E2%80%90-2026.03)-RHEL-and-Ubuntu-VDI-login-fails-due-to-EFS-mount-failure)
 
 [(2026.03 and earlier) Linux kernel local privilege escalation vulnerability (CVE-2026-31431) affecting infrastructure and VDI hosts](https://github.com/aws/res/wiki/(2026.03-and-earlier)-Linux-kernel-local-privilege-escalation-vulnerability-(CVE%E2%80%902026%E2%80%9031431)-affecting-infrastructure-and-VDI-hosts)
 
