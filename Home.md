@@ -117,3 +117,7 @@
 [(2026.03 and earlier) Create Software Stack from Session workflow is broken](https://github.com/aws/res/wiki/(2026.03-and-earlier)-Create-Software-Stack-from-Session-workflow-is-broken)
 
 [(2026.06) Snapshot apply fails when SSO is enabled on the source environment](https://github.com/aws/res/wiki/(2026.06)-Snapshot-apply-fails-when-SSO-is-enabled-on-the-source-environment)
+
+[(2026.06) Launch New Virtual Desktop form and global desktop settings allow selecting unsupported Virtual session type](https://github.com/aws/res/wiki/(2026.06)-Launch-New-Virtual-Desktop-form-and-global-desktop-settings-allow-selecting-unsupported-Virtual-session-type)
+
+[(2025.06 ‐ 2026.03) Pre‐auth remote code execution in DCV Session Manager broker](https://github.com/aws/res/wiki/(2025.06-%E2%80%90-2026.03)-Pre%E2%80%90auth-remote-code-execution-in-DCV-Session-Manager-broker)
