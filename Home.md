@@ -116,6 +116,9 @@
 
 [(2026.03 and earlier) Create Software Stack from Session workflow is broken](https://github.com/aws/res/wiki/(2026.03-and-earlier)-Create-Software-Stack-from-Session-workflow-is-broken)
 
+[(2026.03 and earlier) Authenticated users can read arbitrary files on the cluster‐manager host via symlink in Auth.GetUserPrivateKey
+](https://github.com/aws/res/wiki/(2026.03-and-earlier)-Create-Software-Stack-from-Session-workflow-is-broken)
+
 [(2026.06) Snapshot apply fails when SSO is enabled on the source environment](https://github.com/aws/res/wiki/(2026.06)-Snapshot-apply-fails-when-SSO-is-enabled-on-the-source-environment)
 
 [(2026.06) Launch New Virtual Desktop form and global desktop settings allow selecting unsupported Virtual session type](https://github.com/aws/res/wiki/(2026.06)-Launch-New-Virtual-Desktop-form-and-global-desktop-settings-allow-selecting-unsupported-Virtual-session-type)
