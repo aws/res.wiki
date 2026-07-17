@@ -124,3 +124,5 @@
 [(2026.06) Launch New Virtual Desktop form and global desktop settings allow selecting unsupported Virtual session type](https://github.com/aws/res/wiki/(2026.06)-Launch-New-Virtual-Desktop-form-and-global-desktop-settings-allow-selecting-unsupported-Virtual-session-type)
 
 [(2025.06 ‐ 2026.03) Pre‐auth remote code execution in DCV Session Manager broker](https://github.com/aws/res/wiki/(2025.06-%E2%80%90-2026.03)-Pre%E2%80%90auth-remote-code-execution-in-DCV-Session-Manager-broker)
+
+[(2026.06 and earlier) TOCTOU symlink race condition in FileBrowser download route allows arbitrary file read as root](https://github.com/aws/res/wiki/(2026.06-and-earlier)-TOCTOU-symlink-race-condition-in-FileBrowser-download-route-allows-arbitrary-file-read-as-root)
