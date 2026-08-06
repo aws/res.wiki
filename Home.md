@@ -128,3 +128,5 @@
 [(2026.06 and earlier) TOCTOU symlink race condition in FileBrowser download route allows arbitrary file read as root](https://github.com/aws/res/wiki/(2026.06-and-earlier)-TOCTOU-symlink-race-condition-in-FileBrowser-download-route-allows-arbitrary-file-read-as-root)
 
 [(2026.06 and earlier) VDIs stuck in STOPPING state after auto stop is triggered](https://github.com/aws/res/issues/183)
+
+[(2026.06) VDI launch fails when project tags are configured](https://github.com/aws/res/issues/184)
