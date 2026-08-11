@@ -130,3 +130,5 @@
 [(2026.06 and earlier) VDIs stuck in STOPPING state after auto stop is triggered](https://github.com/aws/res/issues/183)
 
 [(2026.06) VDI launch fails when project tags are configured](https://github.com/aws/res/issues/184)
+
+[(2026.06) VDIs without a per-session schedule do not fall back to the global default schedule, and sessions using the Working Hours schedule type do not use the global default working hours configuration](https://github.com/aws/res/issues/185)
