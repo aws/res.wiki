@@ -134,3 +134,5 @@
 [(2026.06) VDIs without a per-session schedule do not fall back to the global default schedule, and sessions using the Working Hours schedule type do not use the global default working hours configuration](https://github.com/aws/res/issues/185)
 
 [(2026.06) VDIs are not assigned an SSH key pair at launch](https://github.com/aws/res/wiki/(2026.06)-VDIs-are-not-assigned-an-SSH-key-pair-at-launch)
+
+[(2025.09 ‐ 2026.03) VDC Controller request timeouts under load due to token caching bypass](https://github.com/aws/res/wiki/(2025.09-%E2%80%90-2026.03)-VDC-Controller-request-timeouts-under-load-due-to-token-caching-bypass)
