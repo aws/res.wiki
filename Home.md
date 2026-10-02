@@ -140,3 +140,5 @@
 [(2026.06) VDIs are not assigned an SSH key pair at launch](https://github.com/aws/res/wiki/(2026.06)-VDIs-are-not-assigned-an-SSH-key-pair-at-launch)
 
 [(2026.06) Custom launch script fails to download when VDI starts with 403 Forbidden error](https://github.com/aws/res/wiki/(2026.06)-Custom-launch-script-fails-to-download-when-VDI-starts-with-403-Forbidden-error)
+
+[(2026.09 and earlier) VDIs older than 1 year get stuck in "Resuming" state due to expired bootstrap token](https://github.com/aws/res/issues/197)
