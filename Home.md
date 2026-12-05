@@ -144,3 +144,5 @@
 [(2026.09 and earlier) VDIs older than 1 year get stuck in "Resuming" state due to expired bootstrap token](https://github.com/aws/res/issues/197)
 
 [(2026.09 and earlier) SSO authentication state leak via shared HTTP response headers allows cross-user token replay](https://github.com/aws/res/issues/198)
+
+[(2026.09) DCV Session File Download fails for non-admin users](https://github.com/aws/res/issues/203)
