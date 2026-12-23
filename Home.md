@@ -146,3 +146,5 @@
 [(2026.09 and earlier) SSO authentication state leak via shared HTTP response headers allows cross-user token replay](https://github.com/aws/res/issues/198)
 
 [(2026.09) DCV Session File Download fails for non-admin users](https://github.com/aws/res/issues/203)
+
+[(2025.12 - 2026.09) Users registered through self sign-up can sign in to local accounts such as root on Linux virtual desktops](https://github.com/aws/res/issues/204)
